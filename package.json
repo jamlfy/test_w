@@ -15,7 +15,10 @@
     "prisma:seed": "node prisma/seed.js",
     "db:setup": "prisma generate && prisma migrate dev --name init && node prisma/seed.js",
     "test:cov": "jest --config jest.config.cjs --coverage",
-    "test:cov:file": "mkdir -p coverage && jest --config jest.config.cjs --coverage 2>&1 | tee coverage/coverage-report.txt"
+    "test:cov:file": "mkdir -p coverage && jest --config jest.config.cjs --coverage 2>&1 | tee coverage/coverage-report.txt",
+    "test:e2e": "playwright test -c apps/web-e2e/playwright.config.ts",
+    "test:e2e:ui": "playwright test -c apps/web-e2e/playwright.config.ts --ui",
+    "test:e2e:headed": "playwright test -c apps/web-e2e/playwright.config.ts --headed"
   },
   "private": true,
   "dependencies": {
@@ -56,6 +59,7 @@
     "@nx/vitest": "24.1.0",
     "@nx/web": "24.1.0",
     "@nx/webpack": "24.1.0",
+    "@playwright/test": "1.52.0",
     "@swc-node/register": "1.11.1",
     "@swc/core": "1.15.8",
     "@swc/helpers": "0.5.18",
