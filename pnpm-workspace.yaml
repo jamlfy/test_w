@@ -1,5 +1,7 @@
 packages:
   - "apps/*"
   - "libs/*"
+  - "libs/*/*"
+  - "libs/*/*/*"
 
 dangerouslyAllowAllBuilds: true

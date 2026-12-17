@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AuthModule } from '../modules/auth/auth.module';
-import { CatalogModule } from '../modules/catalog/catalog.module';
-import { CheckoutModule } from '../modules/checkout/checkout.module';
-import { DeliveryModule } from '../modules/delivery/delivery.module';
-import { PaymentModule } from '../modules/payment/payment.module';
+import { AuthModule } from '@org/auth-api';
+import { CatalogModule } from '@org/catalog-api';
+import { CheckoutModule } from '@org/checkout-api';
+import { DeliveryModule } from '@org/delivery-api';
+import { PaymentModule } from '@org/payment-api';
 
 @Module({
   imports: [

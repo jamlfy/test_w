@@ -3,7 +3,6 @@
   "compilerOptions": {
     "outDir": "dist",
     "types": ["node"],
-    "rootDir": "src",
     "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
@@ -14,6 +13,6 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.ts"],
-  "exclude": []
+  "include": ["src/**/*.ts", "../../libs/auth/**/*.ts", "../../libs/catalog/**/*.ts", "../../libs/checkout/**/*.ts", "../../libs/customer/**/*.ts", "../../libs/delivery/**/*.ts", "../../libs/payment/**/*.ts", "../../libs/shared/domain/**/*.ts", "../../libs/shared/infrastructure/**/*.ts", "../../libs/shared/presentation/**/*.ts", "../../libs/shared/utils/**/*.ts"],
+  "exclude": ["../../libs/**/ui/**/*", "../../libs/**/*.spec.ts", "../../libs/**/*.test.ts"]
 }

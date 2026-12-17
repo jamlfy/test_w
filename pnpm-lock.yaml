@@ -278,6 +278,12 @@ importers:
         specifier: ^14.0.3
         version: 14.0.3
     devDependencies:
+      '@babel/core':
+        specifier: ^7.14.5
+        version: 7.29.20(supports-color@7.2.0)
+      '@babel/preset-react':
+        specifier: ^7.14.5
+        version: 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))(supports-color@7.2.0)
       '@nestjs/schematics':
         specifier: ^12.0.0
         version: 12.0.17(chokidar@5.0.0)(prettier@3.10.3)(typescript@6.0.3)
@@ -398,6 +404,27 @@ importers:
       '@nestjs/platform-express':
         specifier: ^12.0.0
         version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@7.2.0)
+      '@org/auth-api':
+        specifier: workspace:*
+        version: link:../../libs/auth
+      '@org/catalog-api':
+        specifier: workspace:*
+        version: link:../../libs/catalog
+      '@org/checkout-api':
+        specifier: workspace:*
+        version: link:../../libs/checkout
+      '@org/customer-api':
+        specifier: workspace:*
+        version: link:../../libs/customer
+      '@org/delivery-api':
+        specifier: workspace:*
+        version: link:../../libs/delivery
+      '@org/payment-api':
+        specifier: workspace:*
+        version: link:../../libs/payment
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../libs/shared
       reflect-metadata:
         specifier: ^0.2.0
         version: 0.2.2
@@ -412,7 +439,71 @@ importers:
         specifier: ^12.0.0
         version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(@nestjs/platform-express@12.7.0)
 
-  apps/web: {}
+  apps/web:
+    dependencies:
+      '@org/catalog-ui':
+        specifier: workspace:*
+        version: link:../../libs/catalog/ui
+      '@org/checkout-ui':
+        specifier: workspace:*
+        version: link:../../libs/checkout/ui
+      '@org/shared-hooks':
+        specifier: workspace:*
+        version: link:../../libs/shared/hooks
+      '@org/shared-ui':
+        specifier: workspace:*
+        version: link:../../libs/shared/ui
+      '@org/shared-utils':
+        specifier: workspace:*
+        version: link:../../libs/shared/utils
+
+  libs/auth: {}
+
+  libs/catalog: {}
+
+  libs/catalog/ui:
+    dependencies:
+      '@org/checkout-ui':
+        specifier: workspace:*
+        version: link:../../checkout/ui
+      '@org/shared-hooks':
+        specifier: workspace:*
+        version: link:../../shared/hooks
+      '@org/shared-ui':
+        specifier: workspace:*
+        version: link:../../shared/ui
+      '@org/shared-utils':
+        specifier: workspace:*
+        version: link:../../shared/utils
+
+  libs/checkout: {}
+
+  libs/checkout/ui:
+    dependencies:
+      '@org/shared-ui':
+        specifier: workspace:*
+        version: link:../../shared/ui
+      '@org/shared-utils':
+        specifier: workspace:*
+        version: link:../../shared/utils
+
+  libs/customer: {}
+
+  libs/delivery: {}
+
+  libs/payment: {}
+
+  libs/shared: {}
+
+  libs/shared/hooks:
+    dependencies:
+      '@org/checkout-ui':
+        specifier: workspace:*
+        version: link:../../checkout/ui
+
+  libs/shared/ui: {}
+
+  libs/shared/utils: {}
 
 packages:
 

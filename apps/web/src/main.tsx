@@ -2,8 +2,8 @@ import { StrictMode } from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
-import App from './app/app';
-import { store } from './app/store';
+import { store } from '@org/shared-hooks';
+import { StorePage } from '@org/catalog-ui';
 import './styles.css';
 
 const queryClient = new QueryClient();
@@ -13,7 +13,7 @@ root.render(
   <StrictMode>
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
-        <App />
+        <StorePage />
       </QueryClientProvider>
     </Provider>
   </StrictMode>,
