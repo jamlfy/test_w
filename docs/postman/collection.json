@@ -1,0 +1,19 @@
+{
+  "info": { "name": "test_w store API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "prod_demo_001" },
+    { "key": "txId", "value": "" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"email\": \"demo@store.test\",\n  \"password\": \"password123\"\n}"}, "url": "{{baseUrl}}/auth/login" } },
+    { "name": "List Products", "request": { "method": "GET", "url": "{{baseUrl}}/products" } },
+    { "name": "Get Product", "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" } },
+    { "name": "Payment Config", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/payments/config" } },
+    { "name": "Create Transaction (PENDING)", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 1,\n  \"idempotencyKey\": \"demo-key-1\",\n  \"delivery\": { \"addressLine\": \"Calle 123 #45-67\", \"city\": \"Bogota\" },\n  \"customer\": { \"name\": \"Demo Customer\", \"phone\": \"+573001234567\" }\n}"}, "url": "{{baseUrl}}/transactions" } },
+    { "name": "Pay Transaction", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"cardToken\": \"<wompi_card_token>\",\n  \"acceptanceToken\": \"<acceptance_token>\",\n  \"paymentBrand\": \"VISA\",\n  \"paymentLast4\": \"4242\"\n}"}, "url": "{{baseUrl}}/transactions/{{txId}}/pay" } },
+    { "name": "Get Transaction", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/transactions/{{txId}}" } }
+  ]
+}

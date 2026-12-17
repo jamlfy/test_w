@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  ERROR
+  VOIDED
+}
+
+enum DeliveryStatus {
+  PENDING
+  ASSIGNED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  priceInCents Int
+  currency    String   @default("COP")
+  stock       Int
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  transactions Transaction[]
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(CUSTOMER)
+  customer     Customer?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Customer {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  name        String
+  email       String
+  phone       String
+  addressLine String
+  city        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  transactions Transaction[]
+  deliveries   Delivery[]
+}
+
+model Transaction {
+  id                  String            @id @default(uuid())
+  reference           String            @unique
+  productId           String
+  product             Product           @relation(fields: [productId], references: [id])
+  customerId          String
+  customer            Customer          @relation(fields: [customerId], references: [id])
+  quantity            Int               @default(1)
+  productAmountInCents Int
+  baseFeeInCents      Int
+  deliveryFeeInCents  Int
+  totalInCents        Int
+  status              TransactionStatus @default(PENDING)
+  wompiTransactionId  String?
+  wompiStatus         String?
+  paymentBrand        String?
+  paymentLast4        String?
+  idempotencyKey      String            @unique
+  errorMessage        String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  delivery            Delivery?
+
+  @@index([customerId])
+  @@index([reference])
+}
+
+model Delivery {
+  id            String         @id @default(uuid())
+  transactionId String         @unique
+  transaction   Transaction    @relation(fields: [transactionId], references: [id])
+  customerId    String
+  customer      Customer       @relation(fields: [customerId], references: [id])
+  addressLine   String
+  city          String
+  status        DeliveryStatus @default(PENDING)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([customerId])
+}
