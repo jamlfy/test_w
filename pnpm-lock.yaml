@@ -193,10 +193,6 @@ importers:
       '@nestjs/throttler':
         specifier: ^6.8.0
         version: 6.8.0(@nestjs/common@12.7.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.2)(reflect-metadata@0.2.2)
-        version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@7.2.0)
-      '@nestjs/throttler':
-        specifier: ^6.8.0
-        version: 6.8.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)
       '@prisma/client':
         specifier: 6.19.0
         version: 6.19.0(prisma@6.19.0(typescript@6.0.3))(typescript@6.0.3)
@@ -272,7 +268,6 @@ importers:
         version: 24.1.0(20f9a332780712ee701c5cb767fa709b)
       '@nx/react':
         specifier: 24.1.0
-<<<<<<< HEAD
         version: 24.1.0(4252a801b905dd3080342ee6cc2b5106)
       '@nx/vite':
         specifier: 24.1.0
@@ -283,18 +278,6 @@ importers:
       '@nx/web':
         specifier: 24.1.0
         version: 24.1.0(e6b7b966d392c8f5fc80f22230aa87cf)
-=======
-        version: 24.1.0(8d6fa429ce53dfbf8f54c07fb190f4f9)
-      '@nx/vite':
-        specifier: 24.1.0
-        version: 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
-      '@nx/vitest':
-        specifier: 24.1.0
-        version: 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
-      '@nx/web':
-        specifier: 24.1.0
-        version: 24.1.0(5389baaab59bea464e6dfdd66ce0558d)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       '@nx/webpack':
         specifier: 24.1.0
         version: 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.110.3)
@@ -345,11 +328,7 @@ importers:
         version: 11.0.0
       '@vitejs/plugin-react':
         specifier: ^6.0.0
-<<<<<<< HEAD
         version: 6.3.1(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-        version: 6.3.1(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       '@vitest/coverage-v8':
         specifier: ~5.0.1
         version: 5.0.5(vitest@5.0.5)
@@ -380,22 +359,15 @@ importers:
       prisma:
         specifier: 6.19.0
         version: 6.19.0(typescript@6.0.3)
-<<<<<<< HEAD
       sass:
         specifier: ^1.109.0
         version: 1.109.0
-=======
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       serverless:
         specifier: ^4.49.0
         version: 4.49.0
       serverless-offline:
         specifier: ^14.8.5
-<<<<<<< HEAD
         version: 14.8.5(serverless@4.49.0)(supports-color@8.1.1)
-=======
-        version: 14.8.5(serverless@4.49.0)(supports-color@7.2.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       ts-jest:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.29.20(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@8.1.1))(typescript@6.0.3)
@@ -407,17 +379,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.0.0
-<<<<<<< HEAD
         version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
       vitest:
         specifier: ~5.0.1
         version: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-        version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-      vitest:
-        specifier: ~5.0.1
-        version: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       webpack:
         specifier: ~5.110.0
         version: 5.110.3(@swc/core@1.15.8(@swc/helpers@0.5.18))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.3)
@@ -598,13 +563,8 @@ packages:
   '@asamuzakjp/nwsapi@2.3.9':
     resolution: {integrity: sha512-n8GuYSrI9bF7FFZ/SjhwevlHc8xaVlb/7HmHelnc/PZXBD2ZR49NnN9sMMuDdEGPeeRQ5d0hqlSlEpgCX3Wl0Q==}
 
-<<<<<<< HEAD
   '@aws-sdk/client-lambda@3.1192.0':
     resolution: {integrity: sha512-oCWhwc8YKe8NRkHE6nJblQ2v9a42XJv+5fvEYl9GyVzr3McirF3i7vLMa7CYfm9AeQR5Xk2zZ5oNpOwSv/k0qw==}
-=======
-  '@aws-sdk/client-lambda@3.1191.0':
-    resolution: {integrity: sha512-Y1JW/i4fJoqhB6U+VymSQIWaJ+8viMkx9pFW5CFGaWLodcT+iqxqNsx+nF6UrV6lrqHOrv52fpAQEkrCNUS0ww==}
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.982.1':
@@ -7685,11 +7645,7 @@ snapshots:
 
   '@asamuzakjp/nwsapi@2.3.9': {}
 
-<<<<<<< HEAD
   '@aws-sdk/client-lambda@3.1192.0':
-=======
-  '@aws-sdk/client-lambda@3.1191.0':
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       '@aws-sdk/core': 3.982.1
       '@aws-sdk/credential-provider-node': 3.973.1
@@ -9579,12 +9535,6 @@ snapshots:
       '@nestjs/core': 12.7.2(@nestjs/common@12.7.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.2)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
 
-  '@nestjs/throttler@6.8.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)':
-    dependencies:
-      '@nestjs/common': 12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0)
-      '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/platform-express@12.7.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      reflect-metadata: 0.2.2
-
   '@noble/hashes@1.8.0': {}
 
   '@nx/devkit@24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))':
@@ -9792,7 +9742,6 @@ snapshots:
   '@nx/nx-win32-x64-msvc@24.1.0':
     optional: true
 
-<<<<<<< HEAD
   '@nx/react@24.1.0(4252a801b905dd3080342ee6cc2b5106)':
     dependencies:
       '@babel/preset-react': 7.29.17(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1)
@@ -9800,15 +9749,6 @@ snapshots:
       '@nx/eslint': 24.1.0(25768f214fa1926a43d310496efff466)
       '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)
       '@nx/web': 24.1.0(e6b7b966d392c8f5fc80f22230aa87cf)
-=======
-  '@nx/react@24.1.0(8d6fa429ce53dfbf8f54c07fb190f4f9)':
-    dependencies:
-      '@babel/preset-react': 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))(supports-color@7.2.0)
-      '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))
-      '@nx/eslint': 24.1.0(e2834a12e338e6b5ba763bb04b5de4e1)
-      '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)
-      '@nx/web': 24.1.0(5389baaab59bea464e6dfdd66ce0558d)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
       minimatch: 11.0.8
       react: 19.3.1
@@ -9816,11 +9756,7 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-<<<<<<< HEAD
       '@nx/vite': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@nx/eslint@24.1.0(25768f214fa1926a43d310496efff466))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
-=======
-      '@nx/vite': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@babel/core'
@@ -9841,29 +9777,17 @@ snapshots:
       - vite
       - vitest
 
-<<<<<<< HEAD
   '@nx/vite@24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@nx/eslint@24.1.0(25768f214fa1926a43d310496efff466))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)':
     dependencies:
       '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))
       '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)
       '@nx/vitest': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@nx/eslint@24.1.0(25768f214fa1926a43d310496efff466))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
-=======
-  '@nx/vite@24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)':
-    dependencies:
-      '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))
-      '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)
-      '@nx/vitest': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
       ajv: 8.20.0
       picomatch: 4.0.7
       semver: 7.8.6
       tslib: 2.9.1
-<<<<<<< HEAD
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-=======
-      vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -9877,11 +9801,7 @@ snapshots:
       - verdaccio
       - vitest
 
-<<<<<<< HEAD
   '@nx/vitest@24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@nx/eslint@24.1.0(25768f214fa1926a43d310496efff466))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)':
-=======
-  '@nx/vitest@24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)':
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))
       '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)
@@ -9891,13 +9811,8 @@ snapshots:
     optionalDependencies:
       '@nx/eslint': 24.1.0(25768f214fa1926a43d310496efff466)
       typescript: 6.0.3
-<<<<<<< HEAD
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
       vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-      vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-      vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -9907,11 +9822,7 @@ snapshots:
       - supports-color
       - verdaccio
 
-<<<<<<< HEAD
   '@nx/web@24.1.0(e6b7b966d392c8f5fc80f22230aa87cf)':
-=======
-  '@nx/web@24.1.0(5389baaab59bea464e6dfdd66ce0558d)':
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))
       '@nx/js': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)
@@ -9920,17 +9831,10 @@ snapshots:
       picocolors: 1.1.1
       tslib: 2.9.1
     optionalDependencies:
-<<<<<<< HEAD
       '@nx/eslint': 24.1.0(25768f214fa1926a43d310496efff466)
       '@nx/jest': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@8.1.1))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(ts-jest@29.4.15(@babel/core@7.29.20(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@8.1.1))(typescript@6.0.3))(typescript@6.0.3)
       '@nx/vite': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@nx/eslint@24.1.0(25768f214fa1926a43d310496efff466))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
       '@nx/webpack': 24.1.0(@babel/traverse@7.29.20(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@8.1.1)(typescript@6.0.3)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.110.3)
-=======
-      '@nx/eslint': 24.1.0(e2834a12e338e6b5ba763bb04b5de4e1)
-      '@nx/jest': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@7.2.0))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(ts-jest@29.4.15(@babel/core@7.29.20(supports-color@7.2.0))(@jest/transform@30.5.2(supports-color@7.2.0))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.20(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@7.2.0))(typescript@6.0.3))(typescript@6.0.3)
-      '@nx/vite': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@nx/eslint@24.1.0(e2834a12e338e6b5ba763bb04b5de4e1))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))(vitest@5.0.5)
-      '@nx/webpack': 24.1.0(@babel/traverse@7.29.20(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(nx@24.1.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18))(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.110.3)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -10513,11 +10417,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-<<<<<<< HEAD
       vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-      vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
 
   '@testing-library/react@16.3.0(@testing-library/dom@10.4.0)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -10822,17 +10722,10 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-<<<<<<< HEAD
   '@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-=======
-  '@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))':
-    dependencies:
-      '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
 
   '@vitest/coverage-v8@5.0.5(vitest@5.0.5)':
     dependencies:
@@ -10844,11 +10737,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-<<<<<<< HEAD
       vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-      vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
 
   '@vitest/istanbul-lib-coverage@1.0.2': {}
 
@@ -10856,22 +10745,14 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 1.0.2
 
-<<<<<<< HEAD
   '@vitest/mocker@5.0.5(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))':
-=======
-  '@vitest/mocker@5.0.5(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))':
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.0.5
       estree-walker: 3.0.3
       magic-string: 1.5.0
     optionalDependencies:
-<<<<<<< HEAD
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-=======
-      vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
 
   '@vitest/pretty-format@5.0.5':
     dependencies:
@@ -10887,11 +10768,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-<<<<<<< HEAD
       vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-      vitest: 5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
 
   '@vitest/utils@5.0.5':
     dependencies:
@@ -13588,15 +13465,9 @@ snapshots:
     optionalDependencies:
       '@rollup/rollup-linux-x64-gnu': 4.71.1
 
-<<<<<<< HEAD
   nock@13.5.6(supports-color@8.1.1):
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
-=======
-  nock@13.5.6(supports-color@7.2.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.2.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       json-stringify-safe: 5.0.1
       propagate: 2.0.1
     transitivePeerDependencies:
@@ -14668,15 +14539,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-<<<<<<< HEAD
   serverless-offline@14.8.5(serverless@4.49.0)(supports-color@8.1.1):
     dependencies:
       '@aws-sdk/client-lambda': 3.1192.0
-=======
-  serverless-offline@14.8.5(serverless@4.49.0)(supports-color@7.2.0):
-    dependencies:
-      '@aws-sdk/client-lambda': 3.1191.0
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       '@hapi/boom': 10.0.1
       '@hapi/h2o2': 10.0.4
       '@hapi/hapi': 21.4.14
@@ -14694,22 +14559,13 @@ snapshots:
       jsonschema: 1.5.0
       jszip: 3.10.2
       luxon: 3.7.2
-<<<<<<< HEAD
       nock: 13.5.6(supports-color@8.1.1)
-=======
-      nock: 13.5.6(supports-color@7.2.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       p-memoize: 7.1.1
       serverless: 4.49.0
       tree-kill: 1.2.2
       tsx: 4.23.14
-<<<<<<< HEAD
       velocityjs: 2.1.7(supports-color@8.1.1)
       ws: 8.23.3
-=======
-      velocityjs: 2.1.7(supports-color@7.2.0)
-      ws: 8.23.2
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -15054,11 +14910,7 @@ snapshots:
 
   tree-kill@1.2.2: {}
 
-<<<<<<< HEAD
   ts-jest@29.4.15(@babel/core@7.29.20(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@8.1.1))(typescript@6.0.3):
-=======
-  ts-jest@29.4.15(@babel/core@7.29.20(supports-color@7.2.0))(@jest/transform@30.5.2(supports-color@7.2.0))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.20(supports-color@7.2.0))(supports-color@7.2.0))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(supports-color@7.2.0))(typescript@6.0.3):
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       bs-logger: 0.2.6
       fast-json-stable-stringify: 2.1.0
@@ -15243,7 +15095,6 @@ snapshots:
 
   vary@1.1.2: {}
 
-<<<<<<< HEAD
   velocityjs@2.1.7(supports-color@8.1.1):
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
@@ -15251,15 +15102,6 @@ snapshots:
       - supports-color
 
   vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0):
-=======
-  velocityjs@2.1.7(supports-color@7.2.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.2.0)
-    transitivePeerDependencies:
-      - supports-color
-
-  vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0):
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -15279,17 +15121,10 @@ snapshots:
       tsx: 4.23.14
       yaml: 2.9.0
 
-<<<<<<< HEAD
   vitest@5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.0.5(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
-=======
-  vitest@5.0.5(@types/node@24.19.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@7.2.0))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)):
-    dependencies:
-      '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.5(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0))
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -15300,11 +15135,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-<<<<<<< HEAD
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
-=======
-      vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.4.2)(less@4.8.1(supports-color@7.2.0))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.14)(yaml@2.9.0)
->>>>>>> e089134 (feat(api): harden API with helmet, validation, and rate limiting)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.19.5
