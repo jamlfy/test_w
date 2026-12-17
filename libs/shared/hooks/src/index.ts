@@ -1,3 +1,3 @@
-export * from './store';
-export * from './api';
-export * from './useBootstrapAuth';
+export * from './store/store';
+export * from './api/client';
+export * from './hooks/useBootstrapAuth';

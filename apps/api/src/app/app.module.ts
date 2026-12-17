@@ -7,6 +7,7 @@ import { CatalogModule } from '@org/catalog-api';
 import { CheckoutModule } from '@org/checkout-api';
 import { DeliveryModule } from '@org/delivery-api';
 import { PaymentModule } from '@org/payment-api';
+import { CustomerModule } from '@org/customer-api';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PaymentModule } from '@org/payment-api';
     CatalogModule,
     PaymentModule,
     DeliveryModule,
+    CustomerModule,
     CheckoutModule,
   ],
   controllers: [AppController],

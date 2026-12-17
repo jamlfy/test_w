@@ -406,25 +406,25 @@ importers:
         version: 12.7.0(@nestjs/common@12.7.0(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.7.0)(rxjs@7.8.2)(supports-color@7.2.0)
       '@org/auth-api':
         specifier: workspace:*
-        version: link:../../libs/auth
+        version: link:../../libs/auth/api
       '@org/catalog-api':
         specifier: workspace:*
-        version: link:../../libs/catalog
+        version: link:../../libs/catalog/api
       '@org/checkout-api':
         specifier: workspace:*
-        version: link:../../libs/checkout
+        version: link:../../libs/checkout/api
       '@org/customer-api':
         specifier: workspace:*
-        version: link:../../libs/customer
+        version: link:../../libs/customer/api
       '@org/delivery-api':
         specifier: workspace:*
-        version: link:../../libs/delivery
+        version: link:../../libs/delivery/api
       '@org/payment-api':
         specifier: workspace:*
-        version: link:../../libs/payment
+        version: link:../../libs/payment/api
       '@org/shared-api':
         specifier: workspace:*
-        version: link:../../libs/shared
+        version: link:../../libs/shared/api
       reflect-metadata:
         specifier: ^0.2.0
         version: 0.2.2
@@ -457,9 +457,17 @@ importers:
         specifier: workspace:*
         version: link:../../libs/shared/utils
 
-  libs/auth: {}
+  libs/auth/api:
+    dependencies:
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
-  libs/catalog: {}
+  libs/catalog/api:
+    dependencies:
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
   libs/catalog/ui:
     dependencies:
@@ -476,7 +484,20 @@ importers:
         specifier: workspace:*
         version: link:../../shared/utils
 
-  libs/checkout: {}
+  libs/checkout/api:
+    dependencies:
+      '@org/catalog-api':
+        specifier: workspace:*
+        version: link:../../catalog/api
+      '@org/delivery-api':
+        specifier: workspace:*
+        version: link:../../delivery/api
+      '@org/payment-api':
+        specifier: workspace:*
+        version: link:../../payment/api
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
   libs/checkout/ui:
     dependencies:
@@ -487,13 +508,25 @@ importers:
         specifier: workspace:*
         version: link:../../shared/utils
 
-  libs/customer: {}
+  libs/customer/api:
+    dependencies:
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
-  libs/delivery: {}
+  libs/delivery/api:
+    dependencies:
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
-  libs/payment: {}
+  libs/payment/api:
+    dependencies:
+      '@org/shared-api':
+        specifier: workspace:*
+        version: link:../../shared/api
 
-  libs/shared: {}
+  libs/shared/api: {}
 
   libs/shared/hooks:
     dependencies:

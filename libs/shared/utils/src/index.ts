@@ -1,2 +1,2 @@
-export * from './lib/money';
-export * from './lib/card';
+export * from './money';
+export * from './card';
