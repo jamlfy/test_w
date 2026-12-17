@@ -111,3 +111,27 @@ Ver `.env.example`. Incluye DB, JWT, Wompi sandbox keys, y fees.
 
 - Wompi: usar tarjetas de prueba sandbox. La tokenización se hace desde el frontend contra Wompi.
 - La colección Postman base está en `docs/postman/`.
+
+## Seguridad (OWASP / headers)
+- API usa `helmet()` para security headers.
+- CORS configurable por `ALLOWED_ORIGINS`.
+- Validación de entrada con `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`, `transform`) + DTOs `class-validator`.
+- Rate limiting global con `@nestjs/throttler`.
+- Tokens/firmas de Wompi en backend (`WOMPI_INTEGRITY_SECRET`); frontend solo tokeniza tarjeta con llave pública.
+- HTTPS en producción vía CloudFront / API Gateway.
+
+## Deploy (Cloud)
+### API (AWS Lambda)
+- Handler: `apps/api/src/lambda.ts` (Nest + `@codegenie/serverless-express`).
+- Config: `serverless.yml`.
+- Deploy: `pnpm deploy:api` (requiere credenciales AWS y `DATABASE_URL`).
+
+### Web (S3 + CloudFront)
+- Build: `pnpm nx build web --skip-nx-cache`
+- Deploy: `pnpm deploy:web` (requiere `WEB_BUCKET` y `CLOUDFRONT_DISTRIBUTION_ID`).
+- Recomendado: CloudFront con origen S3 y behavior `/api/*` hacia API Gateway (mismo dominio/HTTPS).
+
+### Comandos de calidad
+- `pnpm test:cov` (coverage > 80%)
+- `pnpm test:cov:file` (guarda reporte en `coverage/coverage-report.txt`)
+- `pnpm lint:no-any` (falla si existe `any` en código fuente)
