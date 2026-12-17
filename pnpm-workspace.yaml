@@ -5,3 +5,8 @@ packages:
   - "libs/*/*/*"
 
 dangerouslyAllowAllBuilds: true
+
+minimumReleaseAgeExclude:
+  - "@aws-sdk/credential-provider-http@3.973.1"
+  - "@aws-sdk/credential-provider-ini@3.974.1"
+  - "@aws-sdk/credential-provider-sso@3.974.1"
