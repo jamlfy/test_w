@@ -9,6 +9,6 @@ describe('AppHeader', () => {
 
   it('shows connecting state when no email', () => {
     render(<AppHeader email={null} />);
-    expect(screen.getByText('Conectando...')).toBeInTheDocument();
+    expect(screen.getByText('Connecting...')).toBeInTheDocument();
   });
 });

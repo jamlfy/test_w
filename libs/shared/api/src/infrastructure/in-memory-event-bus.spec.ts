@@ -2,18 +2,18 @@ import { InMemoryEventBus, makeEvent } from './in-memory-event-bus';
 import { DomainEvent } from '../domain/events';
 
 describe('InMemoryEventBus', () => {
-  it('subscribe/publish: estado inicial y ejecuta handler', async () => {
+  it('subscribe/publish: initial state and runs handler', async () => {
     const bus = new InMemoryEventBus();
     const handler = jest.fn().mockResolvedValue(undefined);
     const event: DomainEvent = { id: 'e1', type: 'X', aggregateType: 'A', aggregateId: '1', payload: {}, occurredAt: new Date() };
 
     bus.subscribe('X', handler);
-    expect(handler).not.toHaveBeenCalled(); // estado inicial
+    expect(handler).not.toHaveBeenCalled(); // initial state
     await bus.publish(event);
     expect(handler).toHaveBeenCalledWith(event);
   });
 
-  it('publishAll: estado inicial y publica todos', async () => {
+  it('publishAll: initial state and publishes all', async () => {
     const bus = new InMemoryEventBus();
     const handler = jest.fn().mockResolvedValue(undefined);
     const events: DomainEvent[] = [

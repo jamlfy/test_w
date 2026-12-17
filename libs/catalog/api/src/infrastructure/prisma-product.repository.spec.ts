@@ -15,7 +15,7 @@ describe('PrismaProductRepository', () => {
     return { repo: new PrismaProductRepository(prisma as never), prisma };
   }
 
-  it('findAll: estado inicial y retorna productos', async () => {
+  it('findAll: initial state and returns products', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.product.findMany).not.toHaveBeenCalled();
     const result = await repo.findAll();
@@ -23,7 +23,7 @@ describe('PrismaProductRepository', () => {
     expect(result).toEqual([product]);
   });
 
-  it('findById: estado inicial y retorna producto', async () => {
+  it('findById: initial state and returns product', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.product.findUnique).not.toHaveBeenCalled();
     const result = await repo.findById('p1');
@@ -31,7 +31,7 @@ describe('PrismaProductRepository', () => {
     expect(result).toEqual(product);
   });
 
-  it('reserveStockAtomic: estado inicial y reserva stock', async () => {
+  it('reserveStockAtomic: initial state and reserves stock', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.product.updateMany).not.toHaveBeenCalled();
     const result = await repo.reserveStockAtomic('p1', 1);
@@ -39,10 +39,22 @@ describe('PrismaProductRepository', () => {
     expect(result).toBe(true);
   });
 
-  it('releaseStockAtomic: estado inicial y libera stock', async () => {
+  it('releaseStockAtomic: initial state and releases stock', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.product.update).not.toHaveBeenCalled();
     await repo.releaseStockAtomic('p1', 1);
     expect(prisma.product.update).toHaveBeenCalledWith({ where: { id: 'p1' }, data: { stock: { increment: 1 } } });
+  });
+
+  it('findById: null cuando no existe', async () => {
+    const prisma = { product: { findMany: jest.fn(), findUnique: jest.fn().mockResolvedValue(null), updateMany: jest.fn(), update: jest.fn() } };
+    const repo = new PrismaProductRepository(prisma as never);
+    await expect(repo.findById('x')).resolves.toBeNull();
+  });
+
+  it('reserveStockAtomic: false cuando no hay stock', async () => {
+    const prisma = { product: { findMany: jest.fn(), findUnique: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 0 }), update: jest.fn() } };
+    const repo = new PrismaProductRepository(prisma as never);
+    await expect(repo.reserveStockAtomic('p1', 1)).resolves.toBe(false);
   });
 });

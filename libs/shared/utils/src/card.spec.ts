@@ -29,6 +29,11 @@ describe('validExpiry', () => {
     expect(validExpiry('1/2')).toBe(false);
     expect(validExpiry('1329')).toBe(false);
   });
+
+  it('rejects invalid month range (if month < 1 || > 12)', () => {
+    expect(validExpiry('13/29')).toBe(false);
+    expect(validExpiry('00/29')).toBe(false);
+  });
   it('rejects past date', () => {
     expect(validExpiry('01/20')).toBe(false);
   });

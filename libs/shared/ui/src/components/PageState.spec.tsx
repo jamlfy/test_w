@@ -4,11 +4,11 @@ import { ErrorCard, LoadingCard } from './PageState';
 describe('PageState', () => {
   it('renders loading', () => {
     render(<LoadingCard />);
-    expect(screen.getByText('Cargando producto...')).toBeInTheDocument();
+    expect(screen.getByText('Loading product...')).toBeInTheDocument();
   });
 
   it('renders error', () => {
     render(<ErrorCard />);
-    expect(screen.getByText(/No se pudo cargar el producto/)).toBeInTheDocument();
+    expect(screen.getByText(/Could not load product/)).toBeInTheDocument();
   });
 });

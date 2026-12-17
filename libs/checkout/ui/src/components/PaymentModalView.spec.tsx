@@ -20,14 +20,14 @@ describe('PaymentModalView', () => {
         onSubmit={onSubmit}
       />,
     );
-    // estado inicial
-    expect(screen.getByText('Pago y entrega')).toBeInTheDocument();
+    // initial state
+    expect(screen.getByText('Payment and delivery')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Jane')).toBeInTheDocument();
     expect(screen.getByText('VISA')).toBeInTheDocument();
     expect(screen.queryByText('bad')).not.toBeInTheDocument();
 
-    // ejecución
-    fireEvent.click(screen.getByRole('button', { name: /Continuar al resumen/i }));
+    // action
+    fireEvent.click(screen.getByRole('button', { name: /Continue to summary/i }));
     expect(onSubmit).toHaveBeenCalled();
   });
 
@@ -36,17 +36,17 @@ describe('PaymentModalView', () => {
       <PaymentModalView delivery={delivery} card={card} cardBrand="" formError={null} submitting={false}
         onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={jest.fn()} onSubmit={jest.fn()} />
     );
-    // estado inicial (éxito/sin error)
+    // initial state (success/no error)
     expect(screen.queryByText('bad')).not.toBeInTheDocument();
 
-    // ejecución (error)
+    // action (error)
     rerender(
       <PaymentModalView delivery={delivery} card={card} cardBrand="" formError="bad" submitting={false}
         onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={jest.fn()} onSubmit={jest.fn()} />
     );
     expect(screen.getByText('bad')).toBeInTheDocument();
 
-    // retorno a estado inicial (éxito)
+    // returns to initial state (success)
     rerender(
       <PaymentModalView delivery={delivery} card={card} cardBrand="" formError={null} submitting={false}
         onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={jest.fn()} onSubmit={jest.fn()} />
@@ -60,23 +60,46 @@ describe('PaymentModalView', () => {
       <PaymentModalView delivery={delivery} card={card} cardBrand="VISA" formError={null} submitting={false}
         onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={onClose} onSubmit={jest.fn()} />
     );
-    // estado inicial
+    // initial state
     expect(screen.getByRole('button', { name: '✕' })).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: '✕' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('execution: clicking Volver triggers onClose', () => {
+  it('execution: clicking Back triggers onClose', () => {
     const onClose = jest.fn();
     render(
       <PaymentModalView delivery={delivery} card={card} cardBrand="VISA" formError={null} submitting={false}
         onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={onClose} onSubmit={jest.fn()} />
     );
-    // estado inicial
-    expect(screen.getByRole('button', { name: 'Volver' })).toBeEnabled();
+    // initial state
+    expect(screen.getByRole('button', { name: 'Back' })).toBeEnabled();
     expect(onClose).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Volver' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('action: calls onDeliveryChange and onCardChange when typing', () => {
+    const onDeliveryChange = jest.fn();
+    const onCardChange = jest.fn();
+    render(
+      <PaymentModalView delivery={delivery} card={card} cardBrand="VISA" formError={null} submitting={false}
+        onDeliveryChange={onDeliveryChange} onCardChange={onCardChange} onClose={jest.fn()} onSubmit={jest.fn()} />
+    );
+
+    fireEvent.change(screen.getByDisplayValue('Jane'), { target: { value: 'John' } });
+    fireEvent.change(screen.getByDisplayValue('j@j.com'), { target: { value: 'a@b.com' } });
+    fireEvent.change(screen.getByPlaceholderText('+573001234567'), { target: { value: '555' } });
+    fireEvent.change(screen.getByDisplayValue('Bogota'), { target: { value: 'Cali' } });
+    fireEvent.change(screen.getByDisplayValue('Calle 1'), { target: { value: 'Street 2' } });
+
+    fireEvent.change(screen.getByDisplayValue('4111'), { target: { value: '4242 4242' } });
+    fireEvent.change(screen.getByDisplayValue('JANE'), { target: { value: 'JOHN' } });
+    fireEvent.change(screen.getByDisplayValue('12/29'), { target: { value: '01/30' } });
+    fireEvent.change(screen.getByPlaceholderText('123'), { target: { value: '999' } });
+
+    expect(onDeliveryChange).toHaveBeenCalled();
+    expect(onCardChange).toHaveBeenCalled();
   });
 });

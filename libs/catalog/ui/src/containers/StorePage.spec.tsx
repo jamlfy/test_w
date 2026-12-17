@@ -23,6 +23,7 @@ jest.mock('@org/shared-ui', () => {
 jest.mock('@org/checkout-ui', () => ({
   CheckoutFlowContainer: () => <div data-testid="checkout-flow" />,
   setStep: (s: string) => ({ type: 'checkout/setStep', payload: s }),
+  checkoutReducer: (state = { step: 'PRODUCT' }) => state,
 }));
 
 function renderPage() {
@@ -34,16 +35,16 @@ function renderPage() {
 describe('StorePage', () => {
   beforeEach(() => dispatchMock.mockClear());
 
-  it('base: renders product page', async () => {
+  it('initial state: renders product page', async () => {
     renderPage();
     expect(await screen.findByText('Prod')).toBeInTheDocument();
     expect(screen.getByTestId('checkout-flow')).toBeInTheDocument();
   });
 
-  it('execution: clicking pay dispatches checkout step', async () => {
+  it('action: clicking pay dispatches checkout step', async () => {
     renderPage();
     const btn = await screen.findByRole('button', { name: /Pay with credit card/i });
-    expect(btn).toBeEnabled(); // estado inicial
+    expect(btn).toBeEnabled(); // initial state
     expect(dispatchMock).not.toHaveBeenCalled();
     fireEvent.click(btn);
     expect(dispatchMock).toHaveBeenCalled();

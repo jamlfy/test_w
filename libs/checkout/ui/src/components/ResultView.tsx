@@ -12,23 +12,23 @@ export function ResultView({
 }) {
   const ok = status === 'APPROVED';
   return (
-    <ModalShell ariaLabel="Resultado de transacción">
+    <ModalShell ariaLabel="Transaction result">
       <div className="result">
         <div className={`result-icon ${ok ? 'ok' : 'fail'}`}>{ok ? '✓' : '!'}</div>
-        <p className="eyebrow">Estado final</p>
-        <h2>{ok ? 'Pago aprobado' : status === 'DECLINED' ? 'Pago rechazado' : 'Pago con error'}</h2>
+        <p className="eyebrow">Final status</p>
+        <h2>{ok ? 'Payment approved' : status === 'DECLINED' ? 'Payment declined' : 'Payment error'}</h2>
         <p className="desc">
           {ok
-            ? 'Tu transacción fue aprobada y el producto fue asignado para entrega.'
-            : error || 'La transacción no pudo completarse. Puedes volver al producto e intentarlo de nuevo.'}
+            ? 'Your transaction was approved and the product was assigned for delivery.'
+            : error || 'The transaction could not be completed. You can go back to the product and try again.'}
         </p>
         <div className="summary-rows compact">
-          <div className="row"><span>Estado</span><strong>{status}</strong></div>
-          {reference && <div className="row"><span>Referencia</span><strong>{reference}</strong></div>}
+          <div className="row"><span>Status</span><strong>{status}</strong></div>
+          {reference && <div className="row"><span>Reference</span><strong>{reference}</strong></div>}
           <div className="row"><span>Total</span><strong>{formatCOP(totalInCents)}</strong></div>
         </div>
         <div className="actions">
-          <button className="btn primary" onClick={onBack}>Volver al producto</button>
+          <button className="btn primary" onClick={onBack}>Back to product</button>
         </div>
       </div>
     </ModalShell>

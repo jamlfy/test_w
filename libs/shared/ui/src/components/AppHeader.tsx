@@ -7,7 +7,7 @@ export function AppHeader({ email }: Props) {
     <header className="topbar">
       <div className="brand">store<span>.</span></div>
       <div className="topbar-right">
-        {email ? <span className="user-pill">{email}</span> : <span className="user-pill muted">Conectando...</span>}
+        {email ? <span className="user-pill">{email}</span> : <span className="user-pill muted">Connecting...</span>}
       </div>
     </header>
   );

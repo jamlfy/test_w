@@ -131,14 +131,14 @@ export function CheckoutFlowContainer({
 
   const validate = () => {
     const d = checkout.delivery;
-    if (!d.name || !d.email || !d.phone || !d.addressLine || !d.city) return 'Completa todos los datos de entrega.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Email inválido.';
+    if (!d.name || !d.email || !d.phone || !d.addressLine || !d.city) return 'Complete all delivery fields.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Invalid email.';
     const num = card.number.replace(/\s+/g, '');
-    if (num.length < 13 || !luhn(num)) return 'Número de tarjeta inválido.';
-    if (!detectBrand(num)) return 'Solo se aceptan VISA o MasterCard.';
-    if (!validExpiry(card.exp)) return 'Fecha de expiración inválida (MM/YY).';
-    if (!/^\d{3,4}$/.test(card.cvc)) return 'CVC inválido.';
-    if (card.name.trim().length < 3) return 'Nombre del titular inválido.';
+    if (num.length < 13 || !luhn(num)) return 'Invalid card number.';
+    if (!detectBrand(num)) return 'Only VISA or MasterCard are accepted.';
+    if (!validExpiry(card.exp)) return 'Invalid expiry date (MM/YY).';
+    if (!/^\d{3,4}$/.test(card.cvc)) return 'Invalid CVC.';
+    if (card.name.trim().length < 3) return 'Invalid cardholder name.';
     return null;
   };
 

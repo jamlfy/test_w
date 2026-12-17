@@ -8,7 +8,7 @@ describe('PrismaCustomerRepository', () => {
     return { repo: new PrismaCustomerRepository(prisma as never), prisma };
   }
 
-  it('findById: estado inicial y retorna cliente', async () => {
+  it('findById: initial state and returns customer', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.customer.findUnique).not.toHaveBeenCalled();
     const result = await repo.findById('c1');
@@ -16,7 +16,7 @@ describe('PrismaCustomerRepository', () => {
     expect(result?.id).toBe('c1');
   });
 
-  it('findByUserId: estado inicial y retorna cliente', async () => {
+  it('findByUserId: initial state and returns customer', async () => {
     const { repo, prisma } = makeRepo();
     expect(prisma.customer.findUnique).not.toHaveBeenCalled();
     const result = await repo.findByUserId('u1');

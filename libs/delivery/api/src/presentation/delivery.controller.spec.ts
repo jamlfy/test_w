@@ -4,24 +4,48 @@ import { DeliveryRepository } from '../domain/delivery';
 describe('DeliveryController', () => {
   const delivery = { id: 'd1', transactionId: 't1', customerId: 'c1', addressLine: 'Calle 1', city: 'Bogota', status: 'PENDING' as const };
   const req = { user: { id: 'u1', email: 'a@a.com', role: 'CUSTOMER' as const, customerId: 'c1' } } as never;
+  const otherReq = { user: { id: 'u2', email: 'b@b.com', role: 'CUSTOMER' as const, customerId: 'c2' } } as never;
 
-  it('get: estado inicial y retorna delivery', async () => {
-    const repo: DeliveryRepository = { findById: jest.fn().mockResolvedValue(delivery), findByTransaction: jest.fn(), createPending: jest.fn(), assignByTransaction: jest.fn(), cancelByTransaction: jest.fn() };
+  function repoMock(overrides: Partial<DeliveryRepository> = {}): DeliveryRepository {
+    return { findById: jest.fn().mockResolvedValue(delivery), findByTransaction: jest.fn().mockResolvedValue(delivery), createPending: jest.fn(), assignByTransaction: jest.fn(), cancelByTransaction: jest.fn(), ...overrides } as unknown as DeliveryRepository;
+  }
+
+  it('get: initial state and returns delivery', async () => {
+    const repo = repoMock();
     const controller = new DeliveryController(repo);
-
-    expect(repo.findById).not.toHaveBeenCalled();
-    const result = await controller.get('d1', req);
-    expect(repo.findById).toHaveBeenCalledWith('d1');
-    expect(result).toEqual(delivery);
+    expect((repo.findById as jest.Mock)).not.toHaveBeenCalled();
+    await expect(controller.get('d1', req)).resolves.toEqual(delivery);
   });
 
-  it('byTransaction: estado inicial y retorna delivery', async () => {
-    const repo: DeliveryRepository = { findById: jest.fn(), findByTransaction: jest.fn().mockResolvedValue(delivery), createPending: jest.fn(), assignByTransaction: jest.fn(), cancelByTransaction: jest.fn() };
-    const controller = new DeliveryController(repo);
+  it('get: not found', async () => {
+    const controller = new DeliveryController(repoMock({ findById: jest.fn().mockResolvedValue(null) }));
+    await expect(controller.get('x', req)).rejects.toBeDefined();
+  });
 
-    expect(repo.findByTransaction).not.toHaveBeenCalled();
-    const result = await controller.byTransaction('t1', req);
-    expect(repo.findByTransaction).toHaveBeenCalledWith('t1');
-    expect(result).toEqual(delivery);
+  it('get: forbidden', async () => {
+    const controller = new DeliveryController(repoMock());
+    await expect(controller.get('d1', otherReq)).rejects.toBeDefined();
+  });
+
+  it('byTransaction: initial state and returns delivery', async () => {
+    const repo = repoMock();
+    const controller = new DeliveryController(repo);
+    expect((repo.findByTransaction as jest.Mock)).not.toHaveBeenCalled();
+    await expect(controller.byTransaction('t1', req)).resolves.toEqual(delivery);
+  });
+
+  it('byTransaction: missing transactionId', async () => {
+    const controller = new DeliveryController(repoMock());
+    await expect(controller.byTransaction('', req)).rejects.toBeDefined();
+  });
+
+  it('byTransaction: not found', async () => {
+    const controller = new DeliveryController(repoMock({ findByTransaction: jest.fn().mockResolvedValue(null) }));
+    await expect(controller.byTransaction('t1', req)).rejects.toBeDefined();
+  });
+
+  it('byTransaction: forbidden', async () => {
+    const controller = new DeliveryController(repoMock());
+    await expect(controller.byTransaction('t1', otherReq)).rejects.toBeDefined();
   });
 });

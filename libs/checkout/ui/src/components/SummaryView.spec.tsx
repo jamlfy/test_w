@@ -12,7 +12,7 @@ describe('SummaryView', () => {
         onBack={jest.fn()} onPay={jest.fn()}
       />
     );
-    expect(screen.getByText('Confirma tu compra')).toBeInTheDocument();
+    expect(screen.getByText('Confirm your purchase')).toBeInTheDocument();
     expect(screen.getByText(/VISA/)).toBeInTheDocument();
   });
 
@@ -25,10 +25,10 @@ describe('SummaryView', () => {
         onBack={jest.fn()} onPay={onPay}
       />
     );
-    // estado inicial
-    expect(screen.getByRole('button', { name: /Pagar ahora/i })).toBeEnabled();
+    // initial state
+    expect(screen.getByRole('button', { name: /Pay now/i })).toBeEnabled();
     expect(onPay).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: /Pagar ahora/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Pay now/i }));
     expect(onPay).toHaveBeenCalledTimes(1);
   });
 
@@ -40,10 +40,10 @@ describe('SummaryView', () => {
         onBack={jest.fn()} onPay={jest.fn()}
       />
     );
-    expect(screen.getByRole('button', { name: /Procesando pago/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Processing payment/i })).toBeDisabled();
   });
 
-  it('execution: clicking Volver triggers onBack', () => {
+  it('execution: clicking Back triggers onBack', () => {
     const onBack = jest.fn();
     render(
       <SummaryView
@@ -52,10 +52,10 @@ describe('SummaryView', () => {
         onBack={onBack} onPay={jest.fn()}
       />
     );
-    // estado inicial
-    expect(screen.getByRole('button', { name: 'Volver' })).toBeEnabled();
+    // initial state
+    expect(screen.getByRole('button', { name: 'Back' })).toBeEnabled();
     expect(onBack).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Volver' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 });

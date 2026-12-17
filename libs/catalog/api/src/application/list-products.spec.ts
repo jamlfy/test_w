@@ -10,7 +10,7 @@ describe('ListProductsUseCase', () => {
       reserveStockAtomic: jest.fn(),
       releaseStockAtomic: jest.fn(),
     };
-    expect(repo.findAll).not.toHaveBeenCalled(); // estado inicial
+    expect(repo.findAll).not.toHaveBeenCalled(); // initial state
     const uc = new ListProductsUseCase(repo);
     const result = await uc.execute();
     expect(result.isOk()).toBe(true);
@@ -24,7 +24,7 @@ describe('ListProductsUseCase', () => {
       reserveStockAtomic: jest.fn(),
       releaseStockAtomic: jest.fn(),
     };
-    expect(repo.findAll).not.toHaveBeenCalled(); // estado inicial
+    expect(repo.findAll).not.toHaveBeenCalled(); // initial state
     const uc = new ListProductsUseCase(repo);
     const result = await uc.execute();
     expect(result.isOk()).toBe(true);

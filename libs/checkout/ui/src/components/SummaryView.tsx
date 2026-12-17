@@ -21,31 +21,31 @@ export function SummaryView({
   onPay: () => void;
 }) {
   return (
-    <ModalShell ariaLabel="Resumen de pago">
+    <ModalShell ariaLabel="Payment summary">
       <div className="modal-head">
         <div>
-          <p className="eyebrow">Resumen de pago</p>
-          <h2>Confirma tu compra</h2>
+          <p className="eyebrow">Payment summary</p>
+          <h2>Confirm your purchase</h2>
         </div>
       </div>
       <div className="summary-rows">
-        <div className="row"><span>Producto</span><span>{productName}</span></div>
+        <div className="row"><span>Product</span><span>{productName}</span></div>
         <div className="row"><span>Product amount</span><strong>{formatCOP(productAmountInCents)}</strong></div>
         <div className="row"><span>Base fee</span><strong>{formatCOP(baseFeeInCents)}</strong></div>
         <div className="row"><span>Delivery fee</span><strong>{formatCOP(deliveryFeeInCents)}</strong></div>
         <div className="row total"><span>Total</span><strong>{formatCOP(totalInCents)}</strong></div>
       </div>
       <div className="summary-meta">
-        <p><span className="label">Entrega:</span> {delivery.addressLine}, {delivery.city}</p>
-        <p><span className="label">Cliente:</span> {delivery.name} ({delivery.email})</p>
-        {cardMeta && <p><span className="label">Tarjeta:</span> {cardMeta.brand} •••• {cardMeta.last4}</p>}
+        <p><span className="label">Delivery:</span> {delivery.addressLine}, {delivery.city}</p>
+        <p><span className="label">Customer:</span> {delivery.name} ({delivery.email})</p>
+        {cardMeta && <p><span className="label">Card:</span> {cardMeta.brand} •••• {cardMeta.last4}</p>}
         {reference && <p className="muted small">Ref: {reference}</p>}
       </div>
       {error && <p className="error">{error}</p>}
       <div className="actions">
-        <button className="btn ghost" onClick={onBack} disabled={processing}>Volver</button>
+        <button className="btn ghost" onClick={onBack} disabled={processing}>Back</button>
         <button className="btn primary" onClick={onPay} disabled={processing || !canPay}>
-          {processing ? 'Procesando pago...' : 'Pagar ahora'}
+          {processing ? 'Processing payment...' : 'Pay now'}
         </button>
       </div>
     </ModalShell>

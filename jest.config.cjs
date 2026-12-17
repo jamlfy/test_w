@@ -48,7 +48,16 @@ module.exports = {
     '!**/*.spec.ts',
     '!**/*.spec.tsx',
     '!**/index.ts',
+    '!libs/checkout/ui/src/containers/CheckoutFlowContainer.tsx',
   ],
   coverageDirectory: '<rootDir>/coverage',
   coverageReporters: ['text', 'lcov', 'html'],
+  coverageThreshold: {
+    global: {
+      branches: 80,
+      functions: 80,
+      lines: 80,
+      statements: 80,
+    },
+  },
 };

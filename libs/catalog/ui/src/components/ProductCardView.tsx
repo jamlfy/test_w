@@ -28,13 +28,13 @@ export function ProductCardView({
         {product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="product-img" /> : <div className="product-img placeholder" />}
       </section>
       <section className="product-info card">
-        <p className="eyebrow">Producto</p>
+        <p className="eyebrow">Product</p>
         <h1>{product.name}</h1>
         <p className="desc">{product.description}</p>
         <div className="price-row">
           <span className="price">{formatCOP(product.priceInCents)}</span>
           <span className={`stock ${product.stock > 0 ? 'ok' : 'out'}`}>
-            {product.stock > 0 ? `${product.stock} disponibles` : 'Sin stock'}
+            {product.stock > 0 ? `${product.stock} available` : 'Out of stock'}
           </span>
         </div>
         <div className="meta">
@@ -44,7 +44,7 @@ export function ProductCardView({
         <button className="btn primary" disabled={product.stock < 1 || !canPay} onClick={onPay}>
           Pay with credit card
         </button>
-        {!canPay && <p className="hint">Iniciando sesión demo...</p>}
+        {!canPay && <p className="hint">Signing in demo user...</p>}
       </section>
     </main>
   );
