@@ -1,3 +1,4 @@
+import './PaymentModalView.scss';
 import { BrandBadge, ModalShell } from '@org/shared-ui';
 import type { CheckoutUiState } from '../state/checkoutSlice';
 

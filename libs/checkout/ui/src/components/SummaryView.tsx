@@ -1,3 +1,4 @@
+import './SummaryView.scss';
 import { formatCOP } from '@org/shared-utils';
 import { ModalShell } from '@org/shared-ui';
 import type { CheckoutUiState } from '../state/checkoutSlice';

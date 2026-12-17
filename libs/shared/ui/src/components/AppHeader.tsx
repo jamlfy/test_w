@@ -1,3 +1,4 @@
+import './AppHeader.scss';
 interface Props {
   email: string | null;
 }

@@ -1,3 +1,4 @@
+import './ResultView.scss';
 import { formatCOP } from '@org/shared-utils';
 import { ModalShell } from '@org/shared-ui';
 

@@ -1,3 +1,4 @@
+import './ProductCardView.scss';
 import { formatCOP } from '@org/shared-utils';
 
 export interface ProductViewModel {

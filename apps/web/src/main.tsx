@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
 import { store } from '@org/shared-ui';
 import { StorePage } from '@org/catalog-ui';
-import './styles.scss';
+import './styles/global.scss';
 
 const queryClient = new QueryClient();
 
