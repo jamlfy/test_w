@@ -14,7 +14,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",
     "db:setup": "prisma generate && prisma migrate dev --name init && node prisma/seed.js",
-    "test:cov": "jest --config jest.config.cjs --coverage"
+    "test:cov": "jest --config jest.config.cjs --coverage",
+    "test:cov:file": "mkdir -p coverage && jest --config jest.config.cjs --coverage 2>&1 | tee coverage/coverage-report.txt"
   },
   "private": true,
   "dependencies": {

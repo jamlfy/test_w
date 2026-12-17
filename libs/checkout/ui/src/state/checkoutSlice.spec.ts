@@ -1,4 +1,4 @@
-import { checkoutReducer, hydrateCheckout, initialCheckout, resetCheckout, setCardMeta, setDelivery, setIdempotencyKey, setResult, setStep, setTx } from './checkoutSlice';
+import { checkoutReducer, hydrateCheckout, initialCheckout, loadCheckout, resetCheckout, setCardMeta, setDelivery, setIdempotencyKey, setResult, setStep, setTx } from './checkoutSlice';
 
 describe('checkoutSlice', () => {
   const initial = checkoutReducer(undefined, { type: 'unknown' });
@@ -69,5 +69,36 @@ describe('checkoutSlice', () => {
     expect(next.step).toBe('SUMMARY');
     expect(next.txId).toBe('t1');
     expect(next.reference).toBeNull();
+  });
+});
+
+
+describe('loadCheckout', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('initial state: returns initialCheckout when localStorage is empty', () => {
+    expect(localStorage.getItem('checkout_ui')).toBeNull(); // initial state
+    const result = loadCheckout();
+    expect(result.step).toBe('PRODUCT');
+    expect(result.txId).toBeNull();
+  });
+
+  it('action: loads and merges checkout from localStorage (try success)', () => {
+    localStorage.setItem('checkout_ui', JSON.stringify({ step: 'SUMMARY', txId: 't1', reference: 'ref1' }));
+    const result = loadCheckout();
+    expect(result.step).toBe('SUMMARY');
+    expect(result.txId).toBe('t1');
+    expect(result.reference).toBe('ref1');
+    // merged with initial defaults
+    expect(result.delivery).toEqual({ name: '', email: '', phone: '', addressLine: '', city: '' });
+  });
+
+  it('error: returns initialCheckout when localStorage JSON is invalid (catch)', () => {
+    localStorage.setItem('checkout_ui', '{bad-json');
+    const result = loadCheckout();
+    expect(result.step).toBe('PRODUCT');
+    expect(result.txId).toBeNull();
   });
 });

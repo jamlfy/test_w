@@ -80,6 +80,14 @@ describe('PaymentModalView', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('ternary: submitting disables and shows loading text', () => {
+    render(
+      <PaymentModalView delivery={delivery} card={card} cardBrand="VISA" formError={null} submitting={true}
+        onDeliveryChange={jest.fn()} onCardChange={jest.fn()} onClose={jest.fn()} onSubmit={jest.fn()} />
+    );
+    expect(screen.getByRole('button', { name: /Creating transaction/i })).toBeDisabled();
+  });
+
   it('action: calls onDeliveryChange and onCardChange when typing', () => {
     const onDeliveryChange = jest.fn();
     const onCardChange = jest.fn();

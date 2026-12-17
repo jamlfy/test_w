@@ -24,7 +24,7 @@ export const initialCheckout: CheckoutUiState = {
   idempotencyKey: null,
 };
 
-const loadCheckout = (): CheckoutUiState => {
+export const loadCheckout = (): CheckoutUiState => {
   try {
     const raw = localStorage.getItem('checkout_ui');
     if (raw) return { ...initialCheckout, ...JSON.parse(raw) };
