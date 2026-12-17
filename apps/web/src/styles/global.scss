@@ -1,0 +1,98 @@
+@use './tokens';
+@use './base';
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 32px) calc(56px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.desc { margin: 0; color: var(--muted); line-height: 1.7; font-size: 16px; }
+.label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.small { font-size: 13px; }
+.muted { color: var(--muted); }
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition);
+  min-height: 48px;
+
+  &:hover:not(:disabled) { transform: translateY(-1px); }
+  &:active:not(:disabled) { transform: translateY(0); }
+  &:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.25); outline-offset: 2px; }
+  &:disabled { opacity: .55; cursor: not-allowed; }
+
+  &.primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(15,118,110,.18);
+    &:hover:not(:disabled) { background: var(--accent-2); }
+  }
+
+  &.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+    &:hover:not(:disabled) { background: var(--surface-2); }
+  }
+}
+
+.error {
+  color: var(--danger);
+  background: #fdf2f1;
+  border: 1px solid #f3d5d2;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  .btn { flex: 1; }
+}
+
+.divider { height: 1px; background: var(--line); margin: 22px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, input, .modal, .spinner { transition: none; animation: none; }
+}
+
+@media (min-width: 860px) {
+  .actions { justify-content: flex-end; }
+  .actions .btn { flex: 0 0 auto; min-width: 180px; }
+}
+
+@media (max-width: 420px) {
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; }
+}

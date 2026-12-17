@@ -1,3 +1,4 @@
+import './ModalShell.scss';
 import { ReactNode } from 'react';
 
 export function ModalShell({ children, ariaLabel }: { children: ReactNode; ariaLabel: string }) {

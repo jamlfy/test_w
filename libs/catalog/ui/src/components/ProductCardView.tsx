@@ -1,3 +1,4 @@
+import './ProductCardView.scss';
 import { formatCOP } from '@org/shared-utils';
 
 export interface ProductViewModel {
@@ -25,7 +26,19 @@ export function ProductCardView({
   return (
     <main className="product-layout">
       <section className="product-media card">
-        {product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="product-img" /> : <div className="product-img placeholder" />}
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="product-img"
+            loading="lazy"
+            decoding="async"
+            width={640}
+            height={640}
+          />
+        ) : (
+          <div className="product-img placeholder" aria-hidden="true" />
+        )}
       </section>
       <section className="product-info card">
         <p className="eyebrow">Product</p>
