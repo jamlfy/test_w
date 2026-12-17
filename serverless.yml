@@ -1,0 +1,57 @@
+service: store-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ${opt:region, 'us-east-1'}
+  stage: ${opt:stage, 'prod'}
+  memorySize: 512
+  timeout: 20
+  httpApi:
+    cors:
+      allowedOrigins:
+        - ${env:WEB_ORIGIN, '*'}
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: ${env:DATABASE_URL, ''}
+    JWT_SECRET: ${env:JWT_SECRET, ''}
+    WOMPI_PUBLIC_KEY: ${env:WOMPI_PUBLIC_KEY, ''}
+    WOMPI_PRIVATE_KEY: ${env:WOMPI_PRIVATE_KEY, ''}
+    WOMPI_INTEGRITY_SECRET: ${env:WOMPI_INTEGRITY_SECRET, ''}
+    WOMPI_EVENTS_SECRET: ${env:WOMPI_EVENTS_SECRET, ''}
+    WOMPI_BASE_URL: ${env:WOMPI_BASE_URL, 'https://api-sandbox.co.uat.wompi.dev/v1'}
+    ALLOWED_ORIGINS: ${env:ALLOWED_ORIGINS, ''}
+
+package:
+  individually: false
+  patterns:
+    - '!**'
+    - 'apps/api/dist-lambda/**'
+    - 'node_modules/.prisma/**'
+    - 'node_modules/@prisma/client/**'
+    - 'node_modules/@prisma/**'
+    - 'prisma/schema.prisma'
+
+functions:
+  api:
+    handler: apps/api/dist-lambda/main.handler
+    events:
+      - httpApi:
+          path: /api/{proxy+}
+          method: ANY
+      - httpApi:
+          path: /api
+          method: ANY
+
+plugins:
+  - serverless-offline
