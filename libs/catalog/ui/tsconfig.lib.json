@@ -30,13 +30,10 @@
   "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
   "references": [
     {
-      "path": "../../shared/hooks"
+      "path": "../../checkout/ui/tsconfig.lib.json"
     },
     {
       "path": "../../shared/ui/tsconfig.lib.json"
-    },
-    {
-      "path": "../../checkout/ui/tsconfig.lib.json"
     },
     {
       "path": "../../shared/utils/tsconfig.lib.json"

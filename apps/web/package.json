@@ -9,7 +9,6 @@
     "@org/shared-ui": "workspace:*",
     "@org/shared-utils": "workspace:*",
     "@org/catalog-ui": "workspace:*",
-    "@org/checkout-ui": "workspace:*",
-    "@org/shared-hooks": "workspace:*"
+    "@org/checkout-ui": "workspace:*"
   }
 }

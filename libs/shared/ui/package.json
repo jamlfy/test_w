@@ -13,5 +13,8 @@
   },
   "nx": {
     "name": "shared-ui"
+  },
+  "dependencies": {
+    "@org/checkout-ui": "workspace:*"
   }
 }

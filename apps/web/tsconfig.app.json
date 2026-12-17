@@ -34,9 +34,6 @@
   "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
   "references": [
     {
-      "path": "../../libs/shared/hooks"
-    },
-    {
       "path": "../../libs/checkout/ui/tsconfig.lib.json"
     },
     {

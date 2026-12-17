@@ -1,0 +1,12 @@
+export const Injectable = (): ClassDecorator => () => undefined;
+export const Inject = (_token?: unknown): ParameterDecorator => () => undefined;
+export const Module = (_opts?: unknown): ClassDecorator => () => undefined;
+export const Controller = (_prefix?: unknown): ClassDecorator => () => undefined;
+export const Get = (_path?: unknown): MethodDecorator => () => undefined;
+export const Post = (_path?: unknown): MethodDecorator => () => undefined;
+export const Body = (): ParameterDecorator => () => undefined;
+export const Param = (_name?: unknown): ParameterDecorator => () => undefined;
+export const Query = (_name?: unknown): ParameterDecorator => () => undefined;
+export const Req = (): ParameterDecorator => () => undefined;
+export const UseGuards = (..._guards: unknown[]): MethodDecorator & ClassDecorator => () => undefined;
+export const AuthGuard = (_name?: string): unknown => class {};

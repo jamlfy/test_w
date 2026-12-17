@@ -17,7 +17,6 @@
   "dependencies": {
     "@org/shared-utils": "workspace:*",
     "@org/shared-ui": "workspace:*",
-    "@org/shared-hooks": "workspace:*",
     "@org/checkout-ui": "workspace:*"
   }
 }

@@ -3,7 +3,7 @@ import { ProductCardView } from '../components/ProductCardView';
 import { useProductQuery } from '../hooks/useProduct';
 import { CheckoutFlowContainer, setStep } from '@org/checkout-ui';
 import { AppHeader, ErrorCard, LoadingCard } from '@org/shared-ui';
-import { createTransaction, getPaymentConfig, getProduct, getTransaction, payTransaction, useAppDispatch, useBootstrapAuth } from '@org/shared-hooks';
+import { createTransaction, getPaymentConfig, getProduct, getTransaction, payTransaction, useAppDispatch, useBootstrapAuth } from '@org/shared-ui';
 
 const PRODUCT_ID = 'prod_demo_001';
 
