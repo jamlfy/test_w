@@ -1,5 +1,5 @@
 # See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
+apps/api/dist-lambda
 # compiled output
 dist
 tmp
@@ -61,3 +61,4 @@ vitest.config.*.timestamp*
 
 # build
 dist
+apps/api/dist-lambda/
