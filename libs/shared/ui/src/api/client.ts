@@ -1,6 +1,10 @@
 import { store } from '../store/store';
 
-const BASE = '/api';
+const runtimeBase =
+  typeof globalThis !== 'undefined'
+    ? (globalThis as { __API_BASE_URL__?: string }).__API_BASE_URL__
+    : undefined;
+const BASE = (runtimeBase || '/api').replace(/\/$/, '');
 
 export interface Product {
   id: string;
