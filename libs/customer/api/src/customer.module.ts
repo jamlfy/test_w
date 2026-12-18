@@ -15,7 +15,7 @@ import { CustomerController } from './presentation/controllers/customer.controll
     {
       provide: CUSTOMER_REPOSITORY,
       useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
-        process.env.DB_PROVIDER === 'dynamodb'
+        process.env.DB_PROVIDER !== 'postgres'
           ? new DynamoCustomerRepository(dynamo)
           : new PrismaCustomerRepository(prisma),
       inject: [PrismaService, DynamoDbService],

@@ -26,7 +26,7 @@ import { AuthController } from './presentation/auth.controller';
     {
       provide: AUTH_REPOSITORY,
       useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
-        process.env.DB_PROVIDER === 'dynamodb'
+        process.env.DB_PROVIDER !== 'postgres'
           ? new DynamoAuthRepository(dynamo)
           : new PrismaAuthRepository(prisma),
       inject: [PrismaService, DynamoDbService],

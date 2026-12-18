@@ -17,7 +17,7 @@ import { CatalogController } from './presentation/catalog.controller';
     {
       provide: PRODUCT_REPOSITORY,
       useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
-        process.env.DB_PROVIDER === 'dynamodb'
+        process.env.DB_PROVIDER !== 'postgres'
           ? new DynamoProductRepository(dynamo)
           : new PrismaProductRepository(prisma),
       inject: [PrismaService, DynamoDbService],

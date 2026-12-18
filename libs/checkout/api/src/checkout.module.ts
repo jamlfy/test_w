@@ -26,7 +26,7 @@ const eventBus = new InMemoryEventBus();
     {
       provide: TRANSACTION_REPOSITORY,
       useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
-        process.env.DB_PROVIDER === 'dynamodb'
+        process.env.DB_PROVIDER !== 'postgres'
           ? new DynamoTransactionRepository(dynamo)
           : new PrismaTransactionRepository(prisma),
       inject: [PrismaService, DynamoDbService],

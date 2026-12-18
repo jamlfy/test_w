@@ -13,7 +13,7 @@ import { DeliveryController } from './presentation/delivery.controller';
     {
       provide: DELIVERY_REPOSITORY,
       useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
-        process.env.DB_PROVIDER === 'dynamodb'
+        process.env.DB_PROVIDER !== 'postgres'
           ? new DynamoDeliveryRepository(dynamo)
           : new PrismaDeliveryRepository(prisma),
       inject: [PrismaService, DynamoDbService],
