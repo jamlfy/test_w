@@ -30,7 +30,7 @@ export function StorePage() {
   const config = configQ.data;
 
   return (
-    <div className="page">
+    <main className="page">
       <AppHeader email={auth.user?.email ?? null} />
 
       {productsQ.isLoading && <LoadingCard />}
@@ -42,7 +42,7 @@ export function StorePage() {
           product={product}
           baseFeeInCents={config?.baseFeeInCents ?? 500000}
           deliveryFeeInCents={config?.deliveryFeeInCents ?? 900000}
-          canPay={!!auth.token}
+          canPay={true}
           onPay={() => dispatch(setStep('PAYMENT'))}
         />
       )}
@@ -63,6 +63,6 @@ export function StorePage() {
           }}
         />
       )}
-    </div>
+    </main>
   );
 }
