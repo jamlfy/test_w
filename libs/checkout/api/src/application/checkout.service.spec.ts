@@ -281,6 +281,74 @@ describe('CheckoutService', () => {
     });
   });
 
+  describe('createPending guest user resolution', () => {
+    it('reuses existing user by email (normalizes email)', async () => {
+      const { service, txRepo, productRepo, deliveryRepo, authRepo } = make();
+      txRepo.findByIdempotencyKey.mockResolvedValue(null);
+      productRepo.findById.mockResolvedValue(product);
+      authRepo.findByEmail.mockResolvedValue({
+        id: 'u1',
+        customerId: 'c-found',
+        passwordHash: 'h',
+        email: 'a@a.com',
+        name: 'A',
+        role: 'CUSTOMER',
+      });
+      productRepo.reserveStockAtomic.mockResolvedValue(true);
+      txRepo.createPending.mockResolvedValue({ ...tx, customerId: 'c-found' });
+      deliveryRepo.createPending.mockResolvedValue({});
+
+      const r = await service.createPending({
+        ...baseInput,
+        customerId: '',
+        customerEmail: 'A@A.COM',
+      });
+
+      expect(r.isOk()).toBe(true);
+      expect(authRepo.findByEmail).toHaveBeenCalledWith('a@a.com');
+      expect(authRepo.createUser).not.toHaveBeenCalled();
+      expect(txRepo.createPending).toHaveBeenCalledWith(
+        expect.objectContaining({ customerId: 'c-found', customerEmail: 'a@a.com' }),
+      );
+    });
+
+    it('creates user when email not found (falls back to user id when no customerId)', async () => {
+      const { service, txRepo, productRepo, deliveryRepo, authRepo } = make();
+      txRepo.findByIdempotencyKey.mockResolvedValue(null);
+      productRepo.findById.mockResolvedValue(product);
+      authRepo.findByEmail.mockResolvedValue(null);
+      authRepo.createUser.mockResolvedValue({
+        id: 'u2',
+        customerId: null,
+        passwordHash: 'h',
+        email: 'new@a.com',
+        name: 'New',
+        role: 'CUSTOMER',
+      });
+      productRepo.reserveStockAtomic.mockResolvedValue(true);
+      txRepo.createPending.mockResolvedValue({ ...tx, customerId: 'u2' });
+      deliveryRepo.createPending.mockResolvedValue({});
+
+      const r = await service.createPending({
+        ...baseInput,
+        customerId: '',
+        customerEmail: 'new@a.com',
+      });
+
+      expect(r.isOk()).toBe(true);
+      expect(authRepo.createUser).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: 'new@a.com',
+          role: 'CUSTOMER',
+          name: 'A',
+        }),
+      );
+      expect(txRepo.createPending).toHaveBeenCalledWith(
+        expect.objectContaining({ customerId: 'u2' }),
+      );
+    });
+  });
+
   describe('getById', () => {
     it('tx not found', async () => {
       const { service, txRepo } = make();
