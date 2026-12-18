@@ -122,4 +122,14 @@ describe('CitySearchField', () => {
       screen.getByRole('button', { name: 'Bogotá, Colombia' }),
     ).toBeInTheDocument();
   });
+
+  it('syncs input when value prop changes externally', () => {
+    const onChange = jest.fn();
+    const { rerender } = render(<CitySearchField value="Bogota" onChange={onChange} />);
+    expect(screen.getByLabelText('City')).toHaveValue('Bogota');
+
+    rerender(<CitySearchField value="Medellin" onChange={onChange} />);
+
+    expect(screen.getByLabelText('City')).toHaveValue('Medellin');
+  });
 });
