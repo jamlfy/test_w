@@ -1,40 +1,41 @@
 import { useQuery } from '@tanstack/react-query';
 import { ProductCardView } from '../components/ProductCardView';
-import { useProductQuery } from '../hooks/useProduct';
 import { CheckoutFlowContainer, setStep } from '@org/checkout-ui';
 import { AppHeader, ErrorCard, LoadingCard } from '@org/shared-ui';
 import {
   createTransaction,
   getPaymentConfig,
-  getProduct,
   getTransaction,
+  listProducts,
   payTransaction,
   useAppDispatch,
   useBootstrapAuth,
 } from '@org/shared-ui';
 
-const PRODUCT_ID = 'prod_demo_001';
-
 export function StorePage() {
   const dispatch = useAppDispatch();
   const auth = useBootstrapAuth();
 
-  const productQ = useProductQuery(PRODUCT_ID, getProduct);
+  const productsQ = useQuery({
+    queryKey: ['products'],
+    queryFn: listProducts,
+  });
   const configQ = useQuery({
     queryKey: ['paymentConfig'],
     queryFn: getPaymentConfig,
     enabled: !!auth.token,
   });
 
-  const product = productQ.data;
+  const product = productsQ.data?.[0];
   const config = configQ.data;
 
   return (
     <div className="page">
       <AppHeader email={auth.user?.email ?? null} />
 
-      {productQ.isLoading && <LoadingCard />}
-      {productQ.isError && <ErrorCard />}
+      {productsQ.isLoading && <LoadingCard />}
+      {productsQ.isError && <ErrorCard />}
+      {!productsQ.isLoading && !productsQ.isError && !product && <ErrorCard />}
 
       {product && (
         <ProductCardView

@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { StorePage } from './StorePage';
-import { getPaymentConfig, getProduct } from '@org/shared-ui';
+import { getPaymentConfig, listProducts } from '@org/shared-ui';
 
 const dispatchMock = jest.fn();
 let authState: {
@@ -25,7 +25,7 @@ jest.mock('@org/shared-ui', () => {
     ...actual,
     useBootstrapAuth: () => authState,
     useAppDispatch: () => dispatchMock,
-    getProduct: jest.fn(),
+    listProducts: jest.fn(),
     getPaymentConfig: jest.fn(),
     createTransaction: jest.fn(),
     payTransaction: jest.fn(),
@@ -65,15 +65,17 @@ describe('StorePage', () => {
         customerId: 'c1',
       },
     };
-    (getProduct as jest.Mock).mockResolvedValue({
-      id: 'prod_demo_001',
-      name: 'Prod',
-      description: 'Desc',
-      priceInCents: 1000,
-      currency: 'COP',
-      stock: 2,
-      imageUrl: null,
-    });
+    (listProducts as jest.Mock).mockResolvedValue([
+      {
+        id: 'prod_demo_001',
+        name: 'Prod',
+        description: 'Desc',
+        priceInCents: 1000,
+        currency: 'COP',
+        stock: 2,
+        imageUrl: null,
+      },
+    ]);
     (getPaymentConfig as jest.Mock).mockResolvedValue({
       publicKey: 'pk',
       baseUrl: 'http://x',
@@ -103,13 +105,13 @@ describe('StorePage', () => {
   });
 
   it('&&: shows loading state while product is loading', () => {
-    (getProduct as jest.Mock).mockReturnValue(new Promise(() => {}));
+    (listProducts as jest.Mock).mockReturnValue(new Promise(() => {}));
     renderPage();
     expect(screen.getByText('Loading product...')).toBeInTheDocument();
   });
 
   it('&&: shows error state when product fails', async () => {
-    (getProduct as jest.Mock).mockRejectedValue(new Error('fail'));
+    (listProducts as jest.Mock).mockRejectedValue(new Error('fail'));
     renderPage();
     expect(
       await screen.findByText('Could not load product. Check API/DB.'),
