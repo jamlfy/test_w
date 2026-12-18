@@ -14,13 +14,14 @@ interface AuthState {
   user: AuthUser | null;
 }
 
-const loadAuth = (): AuthState => {
+export const loadAuth = (): AuthState => {
   try {
     const raw = localStorage.getItem('auth');
     if (raw) return JSON.parse(raw) as AuthState;
   } catch {
     // ignore
   }
+
   return { token: null, user: null };
 };
 

@@ -1,50 +1,59 @@
-describe('store/auth', () => {
-  const originalLocalStorage = global.localStorage;
-
+describe('store auth', () => {
   beforeEach(() => {
+    localStorage.clear();
     jest.resetModules();
-    const storage = new Map<string, string>();
-    (global as unknown as { localStorage: Storage }).localStorage = {
-      getItem: (k: string) => (storage.has(k) ? storage.get(k)! : null),
-      setItem: (k: string, v: string) => { storage.set(k, v); },
-      removeItem: (k: string) => { storage.delete(k); },
-      clear: () => storage.clear(),
-      key: () => null,
-      length: 0,
-    } as Storage;
   });
 
-  afterEach(() => {
-    (global as unknown as { localStorage: Storage }).localStorage = originalLocalStorage;
+  it('returns default state when there is no auth in localStorage', async () => {
+    const { loadAuth } = await import('./store');
+
+    expect(loadAuth()).toEqual({ token: null, user: null });
   });
 
-  it('initial state loads auth from localStorage (try success)', async () => {
-    localStorage.setItem('auth', JSON.stringify({ token: 't1', user: { id: 'u1', name: 'A', email: 'a@a.com', customerId: 'c1' } }));
-    const mod = await import('./store');
-    expect(mod.store.getState().auth.token).toBe('t1');
-    expect(mod.store.getState().auth.user?.email).toBe('a@a.com');
+  it('returns parsed auth state when localStorage contains valid auth', async () => {
+    const auth = {
+      token: 'jwt-token',
+      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+    };
+    localStorage.setItem('auth', JSON.stringify(auth));
+
+    const { loadAuth } = await import('./store');
+
+    expect(loadAuth()).toEqual(auth);
   });
 
-  it('initial state falls back when localStorage is invalid (catch)', async () => {
-    localStorage.setItem('auth', '{bad json');
-    const mod = await import('./store');
-    expect(mod.store.getState().auth).toEqual({ token: null, user: null });
+  it('returns default state when localStorage contains invalid JSON', async () => {
+    localStorage.setItem('auth', '{invalid-json');
+
+    const { loadAuth } = await import('./store');
+
+    expect(loadAuth()).toEqual({ token: null, user: null });
   });
 
-  it('setAuth sets state and persists to localStorage', async () => {
-    const mod = await import('./store');
-    expect(mod.store.getState().auth.token).toBeNull(); // initial state
-    mod.store.dispatch(mod.setAuth({ token: 't2', user: { id: 'u2', name: 'B', email: 'b@b.com', customerId: 'c2' } }));
-    expect(mod.store.getState().auth.token).toBe('t2');
-    expect(localStorage.getItem('auth')).toContain('t2');
+  it('setAuth stores token/user in state and localStorage', async () => {
+    const { store, setAuth } = await import('./store');
+    const auth = {
+      token: 'jwt-token',
+      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+    };
+
+    store.dispatch(setAuth(auth));
+
+    expect(store.getState().auth).toEqual(auth);
+    expect(JSON.parse(localStorage.getItem('auth') as string)).toEqual(auth);
   });
 
-  it('logout clears state and removes localStorage', async () => {
-    localStorage.setItem('auth', JSON.stringify({ token: 't1', user: { id: 'u1', name: 'A', email: 'a@a.com', customerId: 'c1' } }));
-    const mod = await import('./store');
-    expect(mod.store.getState().auth.token).toBe('t1'); // initial state
-    mod.store.dispatch(mod.logout());
-    expect(mod.store.getState().auth).toEqual({ token: null, user: null });
+  it('logout clears token/user from state and localStorage', async () => {
+    const { store, setAuth, logout } = await import('./store');
+    const auth = {
+      token: 'jwt-token',
+      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+    };
+
+    store.dispatch(setAuth(auth));
+    store.dispatch(logout());
+
+    expect(store.getState().auth).toEqual({ token: null, user: null });
     expect(localStorage.getItem('auth')).toBeNull();
   });
 });
