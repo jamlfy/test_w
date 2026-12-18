@@ -90,6 +90,11 @@ try {
   } catch {
     console.log('Permission may already exist');
   }
+  try {
+    shInherit(`aws lambda add-permission --function-name ${fnName} --statement-id FunctionURLAllowInvokeFunction --action lambda:InvokeFunction --principal "*" --region ${region}`);
+  } catch {
+    console.log('InvokeFunction permission may already exist');
+  }
   console.log(`Created Function URL: ${functionUrl}`);
 }
 
