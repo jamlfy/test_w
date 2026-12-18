@@ -11,7 +11,6 @@ module.exports = {
       target: 'node',
       compiler: 'tsc',
       main: './src/lambda.ts',
-      additionalEntryPoints: ['./src/main.ts'],
       tsConfig: './tsconfig.app.json',
       assets: [],
       optimization: false,

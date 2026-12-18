@@ -23,7 +23,10 @@ provider:
         - OPTIONS
   environment:
     NODE_ENV: production
+    DB_PROVIDER: ${env:DB_PROVIDER, 'postgres'}
     DATABASE_URL: ${env:DATABASE_URL, ''}
+    DYNAMODB_TABLE: ${env:DYNAMODB_TABLE, 'store'}
+    DYNAMODB_ENDPOINT: ${env:DYNAMODB_ENDPOINT, ''}
     JWT_SECRET: ${env:JWT_SECRET, ''}
     WOMPI_PUBLIC_KEY: ${env:WOMPI_PUBLIC_KEY, ''}
     WOMPI_PRIVATE_KEY: ${env:WOMPI_PRIVATE_KEY, ''}
@@ -31,6 +34,22 @@ provider:
     WOMPI_EVENTS_SECRET: ${env:WOMPI_EVENTS_SECRET, ''}
     WOMPI_BASE_URL: ${env:WOMPI_BASE_URL, 'https://api-sandbox.co.uat.wompi.dev/v1'}
     ALLOWED_ORIGINS: ${env:ALLOWED_ORIGINS, ''}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Query
+            - dynamodb:Scan
+            - dynamodb:TransactWriteItems
+            - dynamodb:DescribeTable
+          Resource:
+            - arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${env:DYNAMODB_TABLE, 'store'}
+            - arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${env:DYNAMODB_TABLE, 'store'}/index/*
 
 package:
   individually: false
@@ -40,6 +59,8 @@ package:
     - 'node_modules/.prisma/**'
     - 'node_modules/@prisma/client/**'
     - 'node_modules/@prisma/**'
+    - 'node_modules/@aws-sdk/**'
+    - 'node_modules/@smithy/**'
     - 'prisma/schema.prisma'
 
 functions:

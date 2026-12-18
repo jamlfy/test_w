@@ -1,0 +1,89 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+      DB_PROVIDER: dynamodb
+      DYNAMODB_TABLE: store
+      WEB_STACK_NAME: store-web-prod
+      WEB_BUCKET: ${{ secrets.WEB_BUCKET }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      WOMPI_PUBLIC_KEY: ${{ secrets.WOMPI_PUBLIC_KEY }}
+      WOMPI_PRIVATE_KEY: ${{ secrets.WOMPI_PRIVATE_KEY }}
+      WOMPI_INTEGRITY_SECRET: ${{ secrets.WOMPI_INTEGRITY_SECRET }}
+      WOMPI_EVENTS_SECRET: ${{ secrets.WOMPI_EVENTS_SECRET }}
+      WOMPI_BASE_URL: https://api-sandbox.co.uat.wompi.dev/v1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm prisma:generate
+
+      - name: Build API lambda bundle
+        run: pnpm dlx esbuild apps/api/src/lambda.ts --bundle --platform=node --target=node20 --format=cjs --outfile=apps/api/dist-lambda/main.js --external:@prisma/client --external:.prisma/* --external:@nestjs/microservices --external:@nestjs/microservices/microservices-module --external:@nestjs/websockets --external:@nestjs/websockets/socket-module --external:class-transformer/storage --external:@fastify/static --tsconfig=apps/api/tsconfig.app.json
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Provision web infra (S3 + CloudFront)
+        run: |
+          aws cloudformation deploy \
+            --stack-name "$WEB_STACK_NAME" \
+            --template-file infra/web-cloudfront.yml \
+            --parameter-overrides BucketName="$WEB_BUCKET" \
+            --no-fail-on-empty-changeset
+
+      - name: Read web infra outputs
+        id: webinfra
+        run: |
+          BUCKET=$(aws cloudformation describe-stacks --stack-name "$WEB_STACK_NAME" --query "Stacks[0].Outputs[?OutputKey=='WebBucketOut'].OutputValue" --output text)
+          DIST_ID=$(aws cloudformation describe-stacks --stack-name "$WEB_STACK_NAME" --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistributionId'].OutputValue" --output text)
+          DOMAIN=$(aws cloudformation describe-stacks --stack-name "$WEB_STACK_NAME" --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDomain'].OutputValue" --output text)
+          echo "bucket=$BUCKET" >> "$GITHUB_OUTPUT"
+          echo "distribution_id=$DIST_ID" >> "$GITHUB_OUTPUT"
+          echo "domain=https://$DOMAIN" >> "$GITHUB_OUTPUT"
+
+      - name: Create DynamoDB table (idempotent)
+        run: node scripts/dynamodb/create-table.mjs
+
+      - name: Deploy API (Serverless)
+        env:
+          WEB_ORIGIN: ${{ steps.webinfra.outputs.domain }}
+          ALLOWED_ORIGINS: ${{ steps.webinfra.outputs.domain }}
+        run: pnpm exec serverless deploy --stage prod --region $AWS_REGION
+
+      - name: Build web
+        run: pnpm nx build web --skip-nx-cache
+
+      - name: Deploy web to S3
+        run: aws s3 sync apps/web/dist s3://${{ steps.webinfra.outputs.bucket }} --delete
+
+      - name: Invalidate CloudFront
+        run: aws cloudfront create-invalidation --distribution-id ${{ steps.webinfra.outputs.distribution_id }} --paths "/*"
