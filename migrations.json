@@ -1,0 +1,10 @@
+{
+  "migrations": [],
+  "nx-console": {
+    "initialGitRef": {
+      "ref": "fd9841b3360de791bdac1ddb049e6e89a9ca0a22",
+      "subject": "Export loadAuth and simplify store auth tests"
+    },
+    "targetVersion": "latest"
+  }
+}

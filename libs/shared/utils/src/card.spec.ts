@@ -1,4 +1,4 @@
-import { detectBrand, luhn, maskCard, validExpiry } from './card';
+import { detectBrand, formatCardNumber, luhn, maskCard, validExpiry } from './card';
 
 describe('detectBrand', () => {
   it('detects VISA', () => {
@@ -45,5 +45,19 @@ describe('validExpiry', () => {
 describe('maskCard', () => {
   it('returns last 4 digits', () => {
     expect(maskCard('4111 1111 1111 4242')).toBe('4242');
+  });
+});
+
+describe('formatCardNumber', () => {
+  it('groups digits in blocks of 4', () => {
+    expect(formatCardNumber('4242424242424242')).toBe('4242 4242 4242 4242');
+  });
+
+  it('keeps partial groups while typing', () => {
+    expect(formatCardNumber('42424')).toBe('4242 4');
+  });
+
+  it('strips non-digits and limits to 16 digits', () => {
+    expect(formatCardNumber('4242-4242-4242-4242-999')).toBe('4242 4242 4242 4242');
   });
 });

@@ -34,3 +34,8 @@ export function maskCard(num: string) {
   const s = num.replace(/\D/g, '');
   return s.slice(-4);
 }
+
+export function formatCardNumber(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 16);
+  return digits.replace(/(.{4})/g, '$1 ').trim();
+}

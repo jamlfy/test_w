@@ -131,8 +131,10 @@ export function CheckoutFlowContainer({
 
   const validate = () => {
     const d = checkout.delivery;
+    const phoneDigits = d.phone.replace(/\D/g, '');
     if (!d.name || !d.email || !d.phone || !d.addressLine || !d.city) return 'Complete all delivery fields.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Invalid email.';
+    if (phoneDigits.length < 8 || phoneDigits.length > 15) return 'Invalid phone number.';
     const num = card.number.replace(/\s+/g, '');
     if (num.length < 13 || !luhn(num)) return 'Invalid card number.';
     if (!detectBrand(num)) return 'Only VISA or MasterCard are accepted.';
