@@ -155,7 +155,7 @@ Ver `.env.example`. Incluye DB, JWT, Wompi sandbox keys, y fees.
 
 ### URLs desplegadas (actual)
 
-- **SPA (web, S3 static website):** http://jamlfy-store-web-prod-010169971699.s3-website-us-east-2.amazonaws.com
+- **SPA (web, S3 static website):** http://jamlfy-store-web-prod-010169971699.s3-website.us-east-2.amazonaws.com
 - **API (Lambda Function URL):** https://2mc7xv2in7vhsotx6itph2chva0oprjo.lambda-url.us-east-2.on.aws/api
 - **Región AWS:** `us-east-2` (DynamoDB tabla `store`, Lambda `store-api-prod`, bucket `jamlfy-store-web-prod-010169971699`)
 

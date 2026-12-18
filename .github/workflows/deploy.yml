@@ -64,7 +64,7 @@ jobs:
           POLICY
           aws s3api put-bucket-policy --bucket "$WEB_BUCKET" --policy file:///tmp/opencode/web-policy.json
           aws s3 website "s3://${WEB_BUCKET}/" --index-document index.html --error-document index.html
-          WEB_URL="http://${WEB_BUCKET}.s3-website-${AWS_REGION}.amazonaws.com"
+          WEB_URL="http://${WEB_BUCKET}.s3-website.${AWS_REGION}.amazonaws.com"
           echo "bucket=$WEB_BUCKET" >> "$GITHUB_OUTPUT"
           echo "web_url=$WEB_URL" >> "$GITHUB_OUTPUT"
           echo "Web URL: $WEB_URL"
@@ -92,4 +92,4 @@ jobs:
       - name: Deploy web to S3
         run: |
           aws s3 sync apps/web/dist "s3://${WEB_BUCKET}" --delete
-          echo "Deployed: http://${WEB_BUCKET}.s3-website-${AWS_REGION}.amazonaws.com"
+          echo "Deployed: http://${WEB_BUCKET}.s3-website.${AWS_REGION}.amazonaws.com"
