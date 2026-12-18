@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { err, ok, Result } from 'neverthrow';
 import { randomUUID } from 'crypto';
+import * as bcrypt from 'bcryptjs';
 import {
   DomainError,
   forbidden,
@@ -14,6 +15,7 @@ import { makeEvent } from '@org/shared-api';
 import { PRODUCT_REPOSITORY, ProductRepository } from '@org/catalog-api';
 import { DELIVERY_REPOSITORY, DeliveryRepository } from '@org/delivery-api';
 import { PAYMENT_GATEWAY, PaymentGateway } from '@org/payment-api';
+import { AUTH_REPOSITORY, AuthRepository } from '../../../../auth/api/src/domain/user';
 import {
   TRANSACTION_REPOSITORY,
   Transaction,
@@ -30,6 +32,7 @@ export class CheckoutService {
     private readonly deliveryRepo: DeliveryRepository,
     @Inject(PAYMENT_GATEWAY) private readonly paymentGateway: PaymentGateway,
     @Inject(EVENT_BUS) private readonly eventBus: EventBus,
+    @Inject(AUTH_REPOSITORY) private readonly authRepo: AuthRepository,
   ) {}
 
   async createPending(input: {
@@ -57,6 +60,31 @@ export class CheckoutService {
     const product = await this.productRepo.findById(input.productId);
     if (!product) return err(notFound('Product not found'));
 
+    let customerId = input.customerId;
+    const customerEmail = input.customerEmail?.toLowerCase?.() || input.customerEmail;
+    if (!customerId && customerEmail) {
+      const existingUser = await this.authRepo.findByEmail(customerEmail);
+      if (existingUser) {
+        customerId = existingUser.customerId ?? existingUser.id;
+      } else {
+        const passwordHash = await bcrypt.hash(randomUUID(), 10);
+        const created = await this.authRepo.createUser({
+          email: customerEmail,
+          passwordHash,
+          name: input.customerName || 'Guest',
+          role: 'CUSTOMER',
+          customer: {
+            name: input.customerName || 'Guest',
+            email: customerEmail,
+            phone: input.customerPhone || '',
+            addressLine: input.delivery.addressLine,
+            city: input.delivery.city,
+          },
+        });
+        customerId = created.customerId ?? created.id;
+      }
+    }
+
     const baseFeeInCents = Number(process.env.BASE_FEE_CENTS || 500000);
     const deliveryFeeInCents = Number(process.env.DELIVERY_FEE_CENTS || 900000);
     const productAmountInCents = product.priceInCents * quantity;
@@ -74,7 +102,7 @@ export class CheckoutService {
       const tx = await this.txRepo.createPending({
         reference,
         productId: product.id,
-        customerId: input.customerId,
+        customerId,
         quantity,
         productAmountInCents,
         baseFeeInCents,
@@ -83,12 +111,12 @@ export class CheckoutService {
         idempotencyKey: input.idempotencyKey,
         delivery: input.delivery,
         customerName: input.customerName,
-        customerEmail: input.customerEmail,
+        customerEmail,
         customerPhone: input.customerPhone,
       });
       await this.deliveryRepo.createPending({
         transactionId: tx.id,
-        customerId: input.customerId,
+        customerId,
         addressLine: input.delivery.addressLine,
         city: input.delivery.city,
       });
@@ -129,7 +157,7 @@ export class CheckoutService {
       return err(validation('Missing payment token'));
     const tx = await this.txRepo.findById(input.transactionId);
     if (!tx) return err(notFound('Transaction not found'));
-    if (tx.customerId !== input.customerId)
+    if (input.customerId && tx.customerId !== input.customerId)
       return err(forbidden('You cannot access this transaction'));
 
     if (tx.status === 'APPROVED') return ok(tx);
@@ -230,7 +258,11 @@ export class CheckoutService {
   ): Promise<Result<Transaction, DomainError>> {
     const tx = await this.txRepo.findById(transactionId);
     if (!tx) return err(notFound('Transaction not found'));
-    if (requester.role !== 'ADMIN' && tx.customerId !== requester.customerId) {
+    if (
+      requester.role !== 'ADMIN' &&
+      requester.customerId &&
+      tx.customerId !== requester.customerId
+    ) {
       return err(forbidden('You cannot access this transaction'));
     }
     return ok(tx);

@@ -21,6 +21,10 @@ class CustomerDto {
 
   @IsString()
   phone!: string;
+
+  @IsOptional()
+  @IsString()
+  email?: string;
 }
 
 export class CreateTransactionDto {

@@ -5,6 +5,7 @@ import {
   InMemoryEventBus,
   PrismaService,
 } from '@org/shared-api';
+import { AuthModule } from '@org/auth-api';
 import { CatalogModule } from '@org/catalog-api';
 import { DeliveryModule } from '@org/delivery-api';
 import { PaymentModule } from '@org/payment-api';
@@ -17,7 +18,7 @@ import { CheckoutController } from './presentation/checkout.controller';
 const eventBus = new InMemoryEventBus();
 
 @Module({
-  imports: [CatalogModule, DeliveryModule, PaymentModule],
+  imports: [AuthModule, CatalogModule, DeliveryModule, PaymentModule],
   controllers: [CheckoutController],
   providers: [
     PrismaService,

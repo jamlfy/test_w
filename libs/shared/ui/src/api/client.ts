@@ -52,7 +52,7 @@ export interface CreateTransactionInput {
   quantity: number;
   idempotencyKey: string;
   delivery: { addressLine: string; city: string };
-  customer: { name: string; phone: string };
+  customer: { name: string; phone: string; email?: string };
 }
 
 export interface PayTransactionInput {

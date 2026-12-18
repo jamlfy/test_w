@@ -147,6 +147,7 @@ export function CheckoutFlowContainer({
         customer: {
           name: checkout.delivery.name,
           phone: checkout.delivery.phone,
+          email: checkout.delivery.email,
         },
       });
     },

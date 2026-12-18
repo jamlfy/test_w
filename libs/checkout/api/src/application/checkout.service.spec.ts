@@ -61,12 +61,18 @@ describe('CheckoutService', () => {
       publishAll: jest.fn(),
       subscribe: jest.fn(),
     };
+    const authRepo = {
+      findByEmail: jest.fn(),
+      findById: jest.fn(),
+      createUser: jest.fn(),
+    };
     const service = new CheckoutService(
       txRepo as never,
       productRepo as never,
       deliveryRepo as never,
       paymentGateway as never,
       eventBus as never,
+      authRepo as never,
     );
     return {
       service,
@@ -75,6 +81,7 @@ describe('CheckoutService', () => {
       deliveryRepo,
       paymentGateway,
       eventBus,
+      authRepo,
     };
   }
 

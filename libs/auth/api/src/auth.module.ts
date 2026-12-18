@@ -32,6 +32,6 @@ import { AuthController } from './presentation/auth.controller';
       inject: [PrismaService, DynamoDbService],
     },
   ],
-  exports: [AuthService, JwtModule],
+  exports: [AuthService, JwtModule, AUTH_REPOSITORY],
 })
 export class AuthModule {}
