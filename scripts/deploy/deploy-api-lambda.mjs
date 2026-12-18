@@ -39,19 +39,24 @@ mkdirSync('/tmp/opencode/deploy', { recursive: true });
 writeFileSync('/tmp/opencode/deploy/trust.json', JSON.stringify(assumeDoc));
 
 let roleArn;
+let roleCreated = false;
 try {
   roleArn = sh(`aws iam get-role --role-name ${roleName} --query Role.Arn --output text`);
   console.log(`Using existing role ${roleName}`);
 } catch {
   console.log(`Creating role ${roleName}`);
   roleArn = sh(`aws iam create-role --role-name ${roleName} --assume-role-policy-document file:///tmp/opencode/deploy/trust.json --query Role.Arn --output text`);
-  shInherit(`aws iam attach-role-policy --role-name ${roleName} --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole`);
-  const ddbPolicy = {
-    Version: '2012-10-17',
-    Statement: [{ Effect: 'Allow', Action: ['dynamodb:GetItem','dynamodb:PutItem','dynamodb:UpdateItem','dynamodb:DeleteItem','dynamodb:Query','dynamodb:Scan','dynamodb:BatchGetItem'], Resource: [`arn:aws:dynamodb:${region}:${accountId}:table/${tableName}`,`arn:aws:dynamodb:${region}:${accountId}:table/${tableName}/index/*`] }],
-  };
-  writeFileSync('/tmp/opencode/deploy/ddb.json', JSON.stringify(ddbPolicy));
-  shInherit(`aws iam put-role-policy --role-name ${roleName} --policy-name ${roleName}-ddb --policy-document file:///tmp/opencode/deploy/ddb.json`);
+  roleCreated = true;
+}
+// Always ensure policies (idempotent)
+try { shInherit(`aws iam attach-role-policy --role-name ${roleName} --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole`); } catch { /* may already exist */ }
+const ddbPolicy = {
+  Version: '2012-10-17',
+  Statement: [{ Effect: 'Allow', Action: ['dynamodb:GetItem','dynamodb:PutItem','dynamodb:UpdateItem','dynamodb:DeleteItem','dynamodb:Query','dynamodb:Scan','dynamodb:BatchGetItem'], Resource: [`arn:aws:dynamodb:${region}:${accountId}:table/${tableName}`,`arn:aws:dynamodb:${region}:${accountId}:table/${tableName}/index/*`] }],
+};
+writeFileSync('/tmp/opencode/deploy/ddb.json', JSON.stringify(ddbPolicy));
+shInherit(`aws iam put-role-policy --role-name ${roleName} --policy-name ${roleName}-ddb --policy-document file:///tmp/opencode/deploy/ddb.json`);
+if (roleCreated) {
   console.log('Waiting for role propagation...');
   await new Promise((r) => setTimeout(r, 10000));
 }
