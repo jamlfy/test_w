@@ -1,49 +1,49 @@
+PASS libs/shared/ui/src/api/client.spec.ts
 PASS libs/auth/api/src/application/auth.service.spec.ts
 PASS libs/shared/ui/src/hooks/useBootstrapAuth.spec.tsx
-PASS libs/shared/ui/src/components/ModalShell.spec.tsx
-PASS libs/checkout/ui/src/components/CitySearchField.spec.tsx
+PASS libs/shared/ui/src/store/store.spec.ts
+PASS libs/shared/ui/src/components/PageState.spec.tsx
 PASS libs/catalog/ui/src/components/ProductCardView.spec.tsx
 PASS libs/checkout/ui/src/containers/CheckoutFlowContainer.spec.tsx
-PASS libs/shared/ui/src/components/BrandBadge.spec.tsx
-PASS libs/customer/api/src/application/use-cases/get-customer.use-case.spec.ts
-PASS libs/checkout/ui/src/components/PhoneField.spec.tsx
-PASS libs/shared/ui/src/api/client.spec.ts
+PASS libs/checkout/ui/src/components/CitySearchField.spec.tsx
 PASS libs/catalog/ui/src/hooks/useProduct.spec.tsx
-PASS libs/shared/api/src/infrastructure/prisma.service.spec.ts
-PASS libs/catalog/api/src/application/get-product.spec.ts
+PASS libs/checkout/ui/src/components/SummaryView.spec.tsx
+PASS libs/checkout/ui/src/components/ResultView.spec.tsx
+PASS libs/customer/api/src/presentation/controllers/customer.controller.spec.ts
+PASS libs/catalog/ui/src/containers/StorePage.spec.tsx
+PASS libs/catalog/api/src/presentation/catalog.controller.spec.ts
+PASS libs/shared/api/src/presentation/http-error.spec.ts
+PASS libs/delivery/api/src/infrastructure/prisma-delivery.repository.spec.ts
+PASS libs/checkout/ui/src/components/PaymentModalView.spec.tsx
+PASS libs/shared/ui/src/components/ModalShell.spec.tsx
+PASS libs/shared/ui/src/components/BrandBadge.spec.tsx
+PASS libs/shared/utils/src/money.spec.ts
+PASS libs/checkout/ui/src/components/PhoneField.spec.tsx
 PASS libs/auth/api/src/presentation/auth.controller.spec.ts
 PASS libs/catalog/api/src/infrastructure/prisma-product.repository.spec.ts
-PASS libs/shared/ui/src/store/store.spec.ts
 PASS libs/payment/api/src/presentation/payments.controller.spec.ts
-PASS libs/shared/ui/src/components/PageState.spec.tsx
-PASS libs/checkout/ui/src/state/checkoutSlice.spec.ts
+PASS libs/customer/api/src/application/use-cases/get-customer.use-case.spec.ts
 PASS libs/shared/utils/src/card.spec.ts
-PASS libs/catalog/ui/src/containers/StorePage.spec.tsx
-PASS libs/shared/api/src/presentation/http-error.spec.ts
-PASS libs/catalog/api/src/presentation/catalog.controller.spec.ts
-PASS libs/shared/utils/src/money.spec.ts
-PASS libs/payment/api/src/infrastructure/wompi.adapter.spec.ts
-PASS libs/shared/ui/src/components/AppHeader.spec.tsx
-PASS libs/customer/api/src/presentation/controllers/customer.controller.spec.ts
-PASS libs/checkout/ui/src/components/ResultView.spec.tsx
-PASS libs/checkout/ui/src/components/SummaryView.spec.tsx
-PASS libs/auth/api/src/infrastructure/prisma-auth.repository.spec.ts
-PASS libs/delivery/api/src/presentation/delivery.controller.spec.ts
-PASS libs/delivery/api/src/infrastructure/prisma-delivery.repository.spec.ts
-PASS libs/catalog/api/src/application/list-products.spec.ts
-PASS libs/shared/api/src/infrastructure/in-memory-event-bus.spec.ts
 PASS apps/api/src/app/app.service.spec.ts
-PASS libs/checkout/api/src/application/checkout.service.spec.ts
+PASS libs/catalog/api/src/application/get-product.spec.ts
+PASS libs/auth/api/src/infrastructure/prisma-auth.repository.spec.ts
+PASS libs/shared/api/src/infrastructure/in-memory-event-bus.spec.ts
 PASS libs/shared/api/src/domain/errors.spec.ts
+PASS libs/payment/api/src/infrastructure/wompi.adapter.spec.ts
+PASS libs/delivery/api/src/presentation/delivery.controller.spec.ts
+PASS libs/shared/ui/src/components/AppHeader.spec.tsx
+PASS libs/checkout/ui/src/state/checkoutSlice.spec.ts
 PASS libs/auth/api/src/infrastructure/jwt.strategy.spec.ts
 PASS libs/customer/api/src/infrastructure/persistence/prisma-customer.repository.spec.ts
+PASS libs/catalog/api/src/application/list-products.spec.ts
 PASS libs/checkout/api/src/infrastructure/prisma-transaction.repository.spec.ts
-PASS libs/checkout/ui/src/components/PaymentModalView.spec.tsx
 PASS libs/checkout/api/src/presentation/checkout.controller.spec.ts
+PASS libs/shared/api/src/infrastructure/prisma.service.spec.ts
+PASS libs/checkout/api/src/application/checkout.service.spec.ts
 ------------------------------|---------|----------|---------|---------|-------------------
 File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ------------------------------|---------|----------|---------|---------|-------------------
-All files                     |   96.15 |     81.2 |   94.89 |   97.29 |                   
+All files                     |   96.15 |    81.27 |   94.89 |   97.29 |                   
  catalog/api/src/application  |     100 |      100 |     100 |     100 |                   
   get-product.ts              |     100 |      100 |     100 |     100 |                   
   list-products.ts            |     100 |      100 |     100 |     100 |                   
@@ -55,8 +55,8 @@ All files                     |   96.15 |     81.2 |   94.89 |   97.29 |
   StorePage.tsx               |     100 |    94.44 |     100 |     100 | 38                
  catalog/ui/src/hooks         |     100 |      100 |     100 |     100 |                   
   useProduct.ts               |     100 |      100 |     100 |     100 |                   
- checkout/api/src/application |   93.63 |    73.26 |     100 |   93.93 |                   
-  checkout.service.ts         |   93.63 |    73.26 |     100 |   93.93 | 66-84             
+ checkout/api/src/application |   93.63 |    73.52 |     100 |   93.93 |                   
+  checkout.service.ts         |   93.63 |    73.52 |     100 |   93.93 | 66-84             
  checkout/api/src/domain      |     100 |      100 |     100 |     100 |                   
   transaction.ts              |     100 |      100 |     100 |     100 |                   
  checkout/ui/src/components   |   95.08 |    77.02 |   97.14 |   97.34 |                   
@@ -91,5 +91,5 @@ All files                     |   96.15 |     81.2 |   94.89 |   97.29 |
 Test Suites: 42 passed, 42 total
 Tests:       214 passed, 214 total
 Snapshots:   0 total
-Time:        4.677 s
+Time:        4.058 s
 Ran all test suites.
