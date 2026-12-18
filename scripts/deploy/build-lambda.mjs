@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, readdirSync, cpSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -75,4 +75,14 @@ await esbuild.build({
   keepNames: true,
   logLevel: 'warning',
 });
+
+// Copy Prisma engine for Lambda (rhel) if present
+const prismaDir = readdirSync(path.join(root, 'node_modules/.pnpm')).find((x) => x.startsWith('@prisma+client@'));
+if (prismaDir) {
+  const clientDir = path.join(root, 'node_modules/.pnpm', prismaDir, 'node_modules/.prisma/client');
+  for (const name of ['libquery_engine-rhel-openssl-3.0.x.so.node', 'schema.prisma']) {
+    const src = path.join(clientDir, name);
+    if (existsSync(src)) cpSync(src, path.join(root, 'apps/api/dist-lambda', name));
+  }
+}
 console.log('Lambda bundle built');
