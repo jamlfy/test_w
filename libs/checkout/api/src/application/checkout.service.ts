@@ -144,7 +144,7 @@ export class CheckoutService {
         reference: tx.reference,
         amountInCents: tx.totalInCents,
         currency: 'COP',
-        customerEmail: input.customerEmail,
+        customerEmail: input.customerEmail || tx.customerEmail || 'guest@store.test',
         cardToken: input.cardToken,
         acceptanceToken: input.acceptanceToken,
       });

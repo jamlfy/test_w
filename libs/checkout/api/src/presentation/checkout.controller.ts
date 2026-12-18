@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Injectable,
   Param,
   Post,
   Req,
@@ -19,24 +20,35 @@ interface RequestUser {
   role: 'CUSTOMER' | 'ADMIN';
   customerId: string | null;
 }
-type AuthenticatedRequest = Request & { user: RequestUser };
+type MaybeAuthRequest = Request & { user?: RequestUser | null };
+
+@Injectable()
+class OptionalJwtAuthGuard extends AuthGuard('jwt') {
+  override handleRequest<TUser = RequestUser>(
+    _err: unknown,
+    user: TUser,
+  ): TUser | null {
+    return (user as TUser) ?? null;
+  }
+}
 
 @Controller('transactions')
-@UseGuards(AuthGuard('jwt'))
+@UseGuards(OptionalJwtAuthGuard)
 export class CheckoutController {
   constructor(private readonly checkout: CheckoutService) {}
 
   @Post()
   async create(
     @Body() body: CreateTransactionDto,
-    @Req() req: AuthenticatedRequest,
+    @Req() req: MaybeAuthRequest,
   ) {
+    const user = req.user ?? null;
     const result = await this.checkout.createPending({
       productId: body.productId,
       quantity: body.quantity ?? 1,
       idempotencyKey: body.idempotencyKey,
-      customerId: req.user.customerId ?? '',
-      customerEmail: req.user.email,
+      customerId: user?.customerId ?? '',
+      customerEmail: user?.email ?? body.customer.email,
       customerName: body.customer.name,
       customerPhone: body.customer.phone,
       delivery: body.delivery,
@@ -49,12 +61,13 @@ export class CheckoutController {
   async pay(
     @Param('id') id: string,
     @Body() body: PayTransactionDto,
-    @Req() req: AuthenticatedRequest,
+    @Req() req: MaybeAuthRequest,
   ) {
+    const user = req.user ?? null;
     const result = await this.checkout.processPayment({
       transactionId: id,
-      customerId: req.user.customerId ?? '',
-      customerEmail: req.user.email,
+      customerId: user?.customerId ?? '',
+      customerEmail: user?.email ?? '',
       cardToken: body.cardToken,
       acceptanceToken: body.acceptanceToken,
       paymentBrand: body.paymentBrand,
@@ -65,8 +78,9 @@ export class CheckoutController {
   }
 
   @Get(':id')
-  async get(@Param('id') id: string, @Req() req: AuthenticatedRequest) {
-    const result = await this.checkout.getById(id, req.user);
+  async get(@Param('id') id: string, @Req() req: MaybeAuthRequest) {
+    const user = req.user ?? { id: 'guest', role: 'CUSTOMER' as const, customerId: '' };
+    const result = await this.checkout.getById(id, user);
     if (result.isErr()) return toHttpException(result.error);
     return result.value;
   }
