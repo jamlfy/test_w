@@ -39,15 +39,7 @@ jobs:
         run: pnpm prisma:generate
 
       - name: Build API lambda bundle
-        run: |
-          cp apps/api/src/main.ts /tmp/main.ts.bak
-          cp apps/api/src/lambda.ts apps/api/src/main.ts
-          pnpm nx run api:build --skip-nx-cache
-          cp /tmp/main.ts.bak apps/api/src/main.ts
-          mkdir -p apps/api/dist-lambda/node_modules
-          cp apps/api/dist/main.js apps/api/dist-lambda/main.js
-          # include tslib if externalized by build
-          if [ -d node_modules/.pnpm/tslib@2.8.1/node_modules/tslib ]; then cp -r node_modules/.pnpm/tslib@2.8.1/node_modules/tslib apps/api/dist-lambda/node_modules/tslib; fi
+        run: node scripts/deploy/build-lambda.mjs
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
