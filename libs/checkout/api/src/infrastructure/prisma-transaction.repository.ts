@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma, Transaction as PrismaTransaction } from '@prisma/client';
 import { PrismaService } from '@org/shared-api';
-import { CreatePendingInput, Transaction, TransactionRepository, TransactionStatus } from '../domain/transaction';
+import {
+  CreatePendingInput,
+  Transaction,
+  TransactionRepository,
+  TransactionStatus,
+} from '../domain/transaction';
 
 function map(tx: PrismaTransaction): Transaction {
   return {
@@ -35,12 +40,16 @@ export class PrismaTransactionRepository implements TransactionRepository {
   }
 
   async findByIdempotencyKey(key: string): Promise<Transaction | null> {
-    const tx = await this.prisma.transaction.findUnique({ where: { idempotencyKey: key } });
+    const tx = await this.prisma.transaction.findUnique({
+      where: { idempotencyKey: key },
+    });
     return tx ? map(tx) : null;
   }
 
   async findByReference(reference: string): Promise<Transaction | null> {
-    const tx = await this.prisma.transaction.findUnique({ where: { reference } });
+    const tx = await this.prisma.transaction.findUnique({
+      where: { reference },
+    });
     return tx ? map(tx) : null;
   }
 
@@ -62,8 +71,24 @@ export class PrismaTransactionRepository implements TransactionRepository {
     return map(tx);
   }
 
-  async updateResult(id: string, data: Partial<Pick<Transaction, 'status' | 'wompiTransactionId' | 'wompiStatus' | 'paymentBrand' | 'paymentLast4' | 'errorMessage'>>): Promise<Transaction> {
-    const tx = await this.prisma.transaction.update({ where: { id }, data: data as Prisma.TransactionUpdateInput });
+  async updateResult(
+    id: string,
+    data: Partial<
+      Pick<
+        Transaction,
+        | 'status'
+        | 'wompiTransactionId'
+        | 'wompiStatus'
+        | 'paymentBrand'
+        | 'paymentLast4'
+        | 'errorMessage'
+      >
+    >,
+  ): Promise<Transaction> {
+    const tx = await this.prisma.transaction.update({
+      where: { id },
+      data: data as Prisma.TransactionUpdateInput,
+    });
     return map(tx);
   }
 }

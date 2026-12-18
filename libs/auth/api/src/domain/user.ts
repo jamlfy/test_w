@@ -20,7 +20,13 @@ export interface AuthRepository {
     passwordHash: string;
     name: string;
     role: Role;
-    customer?: { name: string; email: string; phone: string; addressLine: string; city: string };
+    customer?: {
+      name: string;
+      email: string;
+      phone: string;
+      addressLine: string;
+      city: string;
+    };
   }): Promise<UserRecord>;
 }
 

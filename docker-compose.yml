@@ -7,9 +7,26 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: store
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    restart: unless-stopped
+    command:
+      [
+        '-jar',
+        'DynamoDBLocal.jar',
+        '-sharedDb',
+        '-dbPath',
+        '/home/dynamodblocal/data',
+      ]
+    ports:
+      - '8000:8000'
+    volumes:
+      - dynamodata:/home/dynamodblocal/data
+
 volumes:
   pgdata:
+  dynamodata:

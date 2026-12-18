@@ -10,18 +10,33 @@ export class PrismaAuthRepository implements AuthRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findByEmail(email: string): Promise<UserRecord | null> {
-    const u = await this.prisma.user.findUnique({ where: { email }, include: { customer: true } });
+    const u = await this.prisma.user.findUnique({
+      where: { email },
+      include: { customer: true },
+    });
     return u ? this.map(u) : null;
   }
 
   async findById(id: string): Promise<UserRecord | null> {
-    const u = await this.prisma.user.findUnique({ where: { id }, include: { customer: true } });
+    const u = await this.prisma.user.findUnique({
+      where: { id },
+      include: { customer: true },
+    });
     return u ? this.map(u) : null;
   }
 
   async createUser(input: {
-    email: string; passwordHash: string; name: string; role: Role;
-    customer?: { name: string; email: string; phone: string; addressLine: string; city: string };
+    email: string;
+    passwordHash: string;
+    name: string;
+    role: Role;
+    customer?: {
+      name: string;
+      email: string;
+      phone: string;
+      addressLine: string;
+      city: string;
+    };
   }): Promise<UserRecord> {
     const u = await this.prisma.user.create({
       data: {

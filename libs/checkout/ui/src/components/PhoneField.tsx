@@ -6,7 +6,7 @@ export interface CountryOption {
   label: string;
 }
 
-export const COUNTRY_OPTIONS: CountryOption[] = [
+const COUNTRY_OPTIONS: CountryOption[] = [
   { code: 'CO', dialCode: '+57', label: 'Colombia (+57)' },
   { code: 'US', dialCode: '+1', label: 'United States (+1)' },
   { code: 'MX', dialCode: '+52', label: 'Mexico (+52)' },
@@ -21,10 +21,7 @@ function parsePhone(value: string) {
   const trimmed = value.trim();
   const match = COUNTRY_OPTIONS.find((c) => trimmed.startsWith(c.dialCode));
   const dialCode = match?.dialCode ?? '+57';
-  const number = trimmed
-    .slice(dialCode.length)
-    .replace(/\D/g, '')
-    .slice(0, 15);
+  const number = trimmed.slice(dialCode.length).replace(/\D/g, '').slice(0, 15);
   return { dialCode, number };
 }
 
@@ -43,7 +40,8 @@ export function PhoneField({
   const { dialCode, number } = useMemo(() => parsePhone(value), [value]);
 
   return (
-    <label>Phone
+    <label>
+      Phone
       <div className="phone-field">
         <select
           aria-label="Country code"
@@ -51,7 +49,9 @@ export function PhoneField({
           onChange={(e) => onChange(composePhone(e.target.value, number))}
         >
           {COUNTRY_OPTIONS.map((c) => (
-            <option key={c.code} value={c.dialCode}>{c.label}</option>
+            <option key={c.code} value={c.dialCode}>
+              {c.label}
+            </option>
           ))}
         </select>
         <input

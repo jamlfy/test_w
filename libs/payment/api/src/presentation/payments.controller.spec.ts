@@ -4,7 +4,12 @@ import { PaymentGateway } from '../domain/payment-gateway';
 describe('PaymentsController', () => {
   it('config: initial state and returns public config', async () => {
     const gateway: PaymentGateway = {
-      getAcceptanceToken: jest.fn().mockResolvedValue({ acceptanceToken: 'acc', personalAuthToken: 'per' }),
+      getAcceptanceToken: jest
+        .fn()
+        .mockResolvedValue({
+          acceptanceToken: 'acc',
+          personalAuthToken: 'per',
+        }),
       chargeCard: jest.fn(),
       getTransaction: jest.fn(),
     };

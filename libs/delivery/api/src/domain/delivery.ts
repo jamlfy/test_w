@@ -1,4 +1,5 @@
-export type DeliveryStatus = 'PENDING' | 'ASSIGNED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+export type DeliveryStatus =
+  'PENDING' | 'ASSIGNED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 
 export interface Delivery {
   id: string;
@@ -10,7 +11,12 @@ export interface Delivery {
 }
 
 export interface DeliveryRepository {
-  createPending(input: { transactionId: string; customerId: string; addressLine: string; city: string }): Promise<Delivery>;
+  createPending(input: {
+    transactionId: string;
+    customerId: string;
+    addressLine: string;
+    city: string;
+  }): Promise<Delivery>;
   assignByTransaction(transactionId: string): Promise<void>;
   cancelByTransaction(transactionId: string): Promise<void>;
   findById(id: string): Promise<Delivery | null>;

@@ -3,7 +3,15 @@ import { ProductCardView } from '../components/ProductCardView';
 import { useProductQuery } from '../hooks/useProduct';
 import { CheckoutFlowContainer, setStep } from '@org/checkout-ui';
 import { AppHeader, ErrorCard, LoadingCard } from '@org/shared-ui';
-import { createTransaction, getPaymentConfig, getProduct, getTransaction, payTransaction, useAppDispatch, useBootstrapAuth } from '@org/shared-ui';
+import {
+  createTransaction,
+  getPaymentConfig,
+  getProduct,
+  getTransaction,
+  payTransaction,
+  useAppDispatch,
+  useBootstrapAuth,
+} from '@org/shared-ui';
 
 const PRODUCT_ID = 'prod_demo_001';
 
@@ -12,7 +20,11 @@ export function StorePage() {
   const auth = useBootstrapAuth();
 
   const productQ = useProductQuery(PRODUCT_ID, getProduct);
-  const configQ = useQuery({ queryKey: ['paymentConfig'], queryFn: getPaymentConfig, enabled: !!auth.token });
+  const configQ = useQuery({
+    queryKey: ['paymentConfig'],
+    queryFn: getPaymentConfig,
+    enabled: !!auth.token,
+  });
 
   const product = productQ.data;
   const config = configQ.data;
@@ -36,9 +48,18 @@ export function StorePage() {
 
       {product && (
         <CheckoutFlowContainer
-          product={{ id: product.id, name: product.name, priceInCents: product.priceInCents }}
+          product={{
+            id: product.id,
+            name: product.name,
+            priceInCents: product.priceInCents,
+          }}
           config={config}
-          api={{ createTransaction, payTransaction, getTransaction, getPaymentConfig }}
+          api={{
+            createTransaction,
+            payTransaction,
+            getTransaction,
+            getPaymentConfig,
+          }}
         />
       )}
     </div>

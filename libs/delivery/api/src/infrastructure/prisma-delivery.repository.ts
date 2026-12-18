@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { Delivery as PrismaDelivery } from '@prisma/client';
 import { PrismaService } from '@org/shared-api';
-import { Delivery, DeliveryRepository, DeliveryStatus } from '../domain/delivery';
+import {
+  Delivery,
+  DeliveryRepository,
+  DeliveryStatus,
+} from '../domain/delivery';
 
 function map(d: PrismaDelivery): Delivery {
   return {
@@ -18,7 +22,12 @@ function map(d: PrismaDelivery): Delivery {
 export class PrismaDeliveryRepository implements DeliveryRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createPending(input: { transactionId: string; customerId: string; addressLine: string; city: string }): Promise<Delivery> {
+  async createPending(input: {
+    transactionId: string;
+    customerId: string;
+    addressLine: string;
+    city: string;
+  }): Promise<Delivery> {
     const d = await this.prisma.delivery.upsert({
       where: { transactionId: input.transactionId },
       update: {},
@@ -28,11 +37,17 @@ export class PrismaDeliveryRepository implements DeliveryRepository {
   }
 
   async assignByTransaction(transactionId: string): Promise<void> {
-    await this.prisma.delivery.updateMany({ where: { transactionId }, data: { status: 'ASSIGNED' } });
+    await this.prisma.delivery.updateMany({
+      where: { transactionId },
+      data: { status: 'ASSIGNED' },
+    });
   }
 
   async cancelByTransaction(transactionId: string): Promise<void> {
-    await this.prisma.delivery.updateMany({ where: { transactionId }, data: { status: 'CANCELLED' } });
+    await this.prisma.delivery.updateMany({
+      where: { transactionId },
+      data: { status: 'CANCELLED' },
+    });
   }
 
   async findById(id: string): Promise<Delivery | null> {
@@ -41,7 +56,9 @@ export class PrismaDeliveryRepository implements DeliveryRepository {
   }
 
   async findByTransaction(transactionId: string): Promise<Delivery | null> {
-    const d = await this.prisma.delivery.findUnique({ where: { transactionId } });
+    const d = await this.prisma.delivery.findUnique({
+      where: { transactionId },
+    });
     return d ? map(d) : null;
   }
 }

@@ -9,7 +9,9 @@ export function useBootstrapAuth() {
   useEffect(() => {
     if (!auth.token) {
       login('demo@store.test', 'password123')
-        .then((res) => dispatch(setAuth({ token: res.accessToken, user: res.user })))
+        .then((res) =>
+          dispatch(setAuth({ token: res.accessToken, user: res.user })),
+        )
         .catch(() => undefined);
     }
   }, [auth.token, dispatch]);

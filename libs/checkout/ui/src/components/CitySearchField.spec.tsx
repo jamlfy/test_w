@@ -26,7 +26,9 @@ describe('CitySearchField', () => {
     const onChange = jest.fn();
     render(<CitySearchField value="" onChange={onChange} />);
 
-    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Bog' } });
+    fireEvent.change(screen.getByLabelText('City'), {
+      target: { value: 'Bog' },
+    });
     expect(onChange).toHaveBeenLastCalledWith('Bog');
     expect(global.fetch).not.toHaveBeenCalled();
 
@@ -35,7 +37,9 @@ describe('CitySearchField', () => {
     });
 
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(await screen.findByRole('button', { name: 'Bogotá, Colombia' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Bogotá, Colombia' }),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Bogotá, Colombia' }));
     expect(onChange).toHaveBeenLastCalledWith('Bogotá');
@@ -47,12 +51,75 @@ describe('CitySearchField', () => {
     const onChange = jest.fn();
     render(<CitySearchField value="" onChange={onChange} />);
 
-    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Cali' } });
+    fireEvent.change(screen.getByLabelText('City'), {
+      target: { value: 'Cali' },
+    });
     await act(async () => {
       jest.advanceTimersByTime(350);
     });
 
-    expect(await screen.findByText('No se pudo buscar la ciudad')).toBeInTheDocument();
+    expect(
+      await screen.findByText('No se pudo buscar la ciudad'),
+    ).toBeInTheDocument();
     expect(onChange).toHaveBeenLastCalledWith('Cali');
+  });
+
+  it('clears search state when query is shorter than 2 chars', async () => {
+    (global.fetch as jest.Mock).mockResolvedValue({
+      ok: true,
+      json: async () => [
+        { display_name: 'Bogotá, Colombia', address: { city: 'Bogotá' } },
+      ],
+    });
+
+    const onChange = jest.fn();
+    render(<CitySearchField value="" onChange={onChange} />);
+
+    fireEvent.change(screen.getByLabelText('City'), {
+      target: { value: 'Bo' },
+    });
+    await act(async () => {
+      jest.advanceTimersByTime(350);
+    });
+    expect(
+      await screen.findByRole('button', { name: 'Bogotá, Colombia' }),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'B' } });
+
+    expect(
+      screen.queryByRole('button', { name: 'Bogotá, Colombia' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText('Buscando...')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('No se pudo buscar la ciudad'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('reopens results on focus when previous results exist', async () => {
+    (global.fetch as jest.Mock).mockResolvedValue({
+      ok: true,
+      json: async () => [
+        { display_name: 'Bogotá, Colombia', address: { city: 'Bogotá' } },
+      ],
+    });
+
+    render(<CitySearchField value="" onChange={jest.fn()} />);
+    const input = screen.getByLabelText('City');
+
+    fireEvent.change(input, { target: { value: 'Bo' } });
+    await act(async () => {
+      jest.advanceTimersByTime(350);
+    });
+    expect(
+      await screen.findByRole('button', { name: 'Bogotá, Colombia' }),
+    ).toBeInTheDocument();
+
+    fireEvent.blur(input);
+    fireEvent.focus(input);
+
+    expect(
+      screen.getByRole('button', { name: 'Bogotá, Colombia' }),
+    ).toBeInTheDocument();
   });
 });

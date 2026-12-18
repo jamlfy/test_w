@@ -12,7 +12,10 @@ export function luhn(num: string) {
   let dbl = false;
   for (let i = s.length - 1; i >= 0; i--) {
     let d = Number(s[i]);
-    if (dbl) { d *= 2; if (d > 9) d -= 9; }
+    if (dbl) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
     sum += d;
     dbl = !dbl;
   }

@@ -5,7 +5,14 @@ import { AuthRepository, UserRecord } from '../domain/user';
 jest.mock('bcryptjs');
 
 describe('AuthService', () => {
-  const user: UserRecord = { id: 'u1', email: 'a@a.com', name: 'A', role: 'CUSTOMER', customerId: 'c1', passwordHash: 'hash' };
+  const user: UserRecord = {
+    id: 'u1',
+    email: 'a@a.com',
+    name: 'A',
+    role: 'CUSTOMER',
+    customerId: 'c1',
+    passwordHash: 'hash',
+  };
   const repo = (): AuthRepository => ({
     findByEmail: jest.fn(),
     findById: jest.fn(),
@@ -21,7 +28,14 @@ describe('AuthService', () => {
 
   it('register: missing required fields -> validation', async () => {
     const service = new AuthService(repo() as never, jwt as never);
-    const result = await service.register({ email: '', password: 'p', name: 'A', phone: '1', addressLine: 'x', city: 'c' });
+    const result = await service.register({
+      email: '',
+      password: 'p',
+      name: 'A',
+      phone: '1',
+      addressLine: 'x',
+      city: 'c',
+    });
     expect(result.isErr()).toBe(true);
     expect(result._unsafeUnwrapErr().code).toBe('VALIDATION');
   });
@@ -30,7 +44,14 @@ describe('AuthService', () => {
     const r = repo();
     (r.findByEmail as jest.Mock).mockResolvedValue(user);
     const service = new AuthService(r as never, jwt as never);
-    const result = await service.register({ email: 'a@a.com', password: 'p', name: 'A', phone: '1', addressLine: 'x', city: 'c' });
+    const result = await service.register({
+      email: 'a@a.com',
+      password: 'p',
+      name: 'A',
+      phone: '1',
+      addressLine: 'x',
+      city: 'c',
+    });
     expect(result.isErr()).toBe(true);
     expect(result._unsafeUnwrapErr().code).toBe('CONFLICT');
   });
@@ -40,7 +61,14 @@ describe('AuthService', () => {
     (r.findByEmail as jest.Mock).mockResolvedValue(null);
     (r.createUser as jest.Mock).mockResolvedValue(user);
     const service = new AuthService(r as never, jwt as never);
-    const result = await service.register({ email: 'a@a.com', password: 'p', name: 'A', phone: '1', addressLine: 'x', city: 'c' });
+    const result = await service.register({
+      email: 'a@a.com',
+      password: 'p',
+      name: 'A',
+      phone: '1',
+      addressLine: 'x',
+      city: 'c',
+    });
     expect(result.isOk()).toBe(true);
     expect(result._unsafeUnwrap().accessToken).toBe('token');
   });

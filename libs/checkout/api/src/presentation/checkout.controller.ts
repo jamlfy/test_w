@@ -1,11 +1,24 @@
-import { Body, Controller, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Request } from 'express';
 import { toHttpException } from '@org/shared-api';
 import { CheckoutService } from '../application/checkout.service';
 import { CreateTransactionDto, PayTransactionDto } from './dto/checkout.dto';
 
-interface RequestUser { id: string; email: string; role: 'CUSTOMER' | 'ADMIN'; customerId: string | null; }
+interface RequestUser {
+  id: string;
+  email: string;
+  role: 'CUSTOMER' | 'ADMIN';
+  customerId: string | null;
+}
 type AuthenticatedRequest = Request & { user: RequestUser };
 
 @Controller('transactions')
@@ -14,7 +27,10 @@ export class CheckoutController {
   constructor(private readonly checkout: CheckoutService) {}
 
   @Post()
-  async create(@Body() body: CreateTransactionDto, @Req() req: AuthenticatedRequest) {
+  async create(
+    @Body() body: CreateTransactionDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
     const result = await this.checkout.createPending({
       productId: body.productId,
       quantity: body.quantity ?? 1,
@@ -30,7 +46,11 @@ export class CheckoutController {
   }
 
   @Post(':id/pay')
-  async pay(@Param('id') id: string, @Body() body: PayTransactionDto, @Req() req: AuthenticatedRequest) {
+  async pay(
+    @Param('id') id: string,
+    @Body() body: PayTransactionDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
     const result = await this.checkout.processPayment({
       transactionId: id,
       customerId: req.user.customerId ?? '',

@@ -23,8 +23,5 @@
     "../../libs/payment/api/src/**/*.ts",
     "../../libs/shared/api/src/**/*.ts"
   ],
-  "exclude": [
-    "**/*.spec.ts",
-    "**/*.test.ts"
-  ]
+  "exclude": ["**/*.spec.ts", "**/*.test.ts"]
 }

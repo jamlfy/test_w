@@ -3,7 +3,17 @@ import { ProductRepository } from '../domain/product';
 
 describe('ListProductsUseCase', () => {
   it('base: returns all products', async () => {
-    const products = [{ id: 'p1', name: 'P', description: 'D', priceInCents: 1, currency: 'COP', stock: 1, imageUrl: null }];
+    const products = [
+      {
+        id: 'p1',
+        name: 'P',
+        description: 'D',
+        priceInCents: 1,
+        currency: 'COP',
+        stock: 1,
+        imageUrl: null,
+      },
+    ];
     const repo: ProductRepository = {
       findAll: jest.fn().mockResolvedValue(products),
       findById: jest.fn(),

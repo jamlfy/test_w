@@ -5,7 +5,14 @@ describe('InMemoryEventBus', () => {
   it('subscribe/publish: initial state and runs handler', async () => {
     const bus = new InMemoryEventBus();
     const handler = jest.fn().mockResolvedValue(undefined);
-    const event: DomainEvent = { id: 'e1', type: 'X', aggregateType: 'A', aggregateId: '1', payload: {}, occurredAt: new Date() };
+    const event: DomainEvent = {
+      id: 'e1',
+      type: 'X',
+      aggregateType: 'A',
+      aggregateId: '1',
+      payload: {},
+      occurredAt: new Date(),
+    };
 
     bus.subscribe('X', handler);
     expect(handler).not.toHaveBeenCalled(); // initial state
@@ -17,8 +24,22 @@ describe('InMemoryEventBus', () => {
     const bus = new InMemoryEventBus();
     const handler = jest.fn().mockResolvedValue(undefined);
     const events: DomainEvent[] = [
-      { id: 'e1', type: 'X', aggregateType: 'A', aggregateId: '1', payload: {}, occurredAt: new Date() },
-      { id: 'e2', type: 'X', aggregateType: 'A', aggregateId: '2', payload: {}, occurredAt: new Date() },
+      {
+        id: 'e1',
+        type: 'X',
+        aggregateType: 'A',
+        aggregateId: '1',
+        payload: {},
+        occurredAt: new Date(),
+      },
+      {
+        id: 'e2',
+        type: 'X',
+        aggregateType: 'A',
+        aggregateId: '2',
+        payload: {},
+        occurredAt: new Date(),
+      },
     ];
 
     bus.subscribe('X', handler);

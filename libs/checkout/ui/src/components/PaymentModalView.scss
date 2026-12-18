@@ -7,7 +7,9 @@
 .input-with-badge {
   position: relative;
 
-  input { padding-right: 110px; }
+  input {
+    padding-right: 110px;
+  }
 }
 
 .phone-field {
@@ -87,8 +89,12 @@
 }
 
 @media (min-width: 860px) {
-  .form-grid { grid-template-columns: 1fr 1fr; }
-  .form-grid .full { grid-column: span 2; }
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid .full {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 520px) {

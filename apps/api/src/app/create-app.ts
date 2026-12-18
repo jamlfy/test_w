@@ -8,7 +8,10 @@ export async function createNestApp(): Promise<INestApplication> {
 
   app.use(helmet());
   app.enableCors({
-    origin: process.env.ALLOWED_ORIGINS?.split(',').map((origin) => origin.trim()).filter(Boolean) || true,
+    origin:
+      process.env.ALLOWED_ORIGINS?.split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean) || true,
     credentials: true,
   });
   app.setGlobalPrefix('api');

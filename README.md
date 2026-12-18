@@ -2,6 +2,8 @@
 
 SPA de comercio electrónico con flujo transaccional, integración con Wompi (sandbox), resiliencia ante recarga y arquitectura hexagonal.
 
+> **Estado / tag:** `postgres-working` — En este punto el sistema funciona con **PostgreSQL (Prisma)**. PostgreSQL se mantiene soportado; ahora también existe soporte para **DynamoDB** mediante switch por configuración.
+
 ## Stack
 
 - **Monorepo:** NX (pnpm)
@@ -24,7 +26,9 @@ docs/postman/
 ```
 
 ### Backend (hexagonal por módulo)
+
 `apps/api/src/modules/<module>/{domain,application,infrastructure,presentation}`
+
 - `domain`: entidades, puertos (interfaces), errores
 - `application`: casos de uso (ROP con `neverthrow`)
 - `infrastructure`: adapters (Prisma, Wompi)
@@ -33,6 +37,7 @@ docs/postman/
 Módulos: `catalog`, `checkout`, `customer` (vía auth/user), `delivery`, `payment`, `auth`.
 
 ### Frontend
+
 - `components` presentacionales / `containers` lógica (en `app.tsx` flujo principal)
 - TanStack Query: producto, config, transacción
 - Redux: `authSession` + `checkoutUi` (paso/modal) persistido saneado en `localStorage` (**sin PAN/CVV**)
@@ -60,16 +65,19 @@ Resiliencia: el estado saneado se guarda en `localStorage` y se reconcilia con `
 ## Setup
 
 ### 1) Requisitos
+
 - Node 20+ / pnpm
 - Docker (para Postgres)
 
 ### 2) Instalar
+
 ```bash
 pnpm install
 cp .env.example .env
 ```
 
-### 3) Base de datos
+### 3) Base de datos (PostgreSQL - default, tag `postgres-working`)
+
 ```bash
 pnpm db:up
 pnpm prisma:generate
@@ -77,7 +85,29 @@ pnpm prisma migrate dev --name init
 pnpm prisma:seed
 ```
 
+### 3b) Base de datos (DynamoDB - switch)
+
+Soporta **DynamoDB Local (docker)** y **AWS DynamoDB** (mismo código, por env).
+
+```bash
+pnpm db:dynamo:up
+pnpm db:dynamo:create-table
+pnpm db:dynamo:seed
+```
+
+Luego en `.env`:
+
+```bash
+DB_PROVIDER=dynamodb
+DYNAMODB_ENDPOINT=http://localhost:8000   # local; en AWS omitir
+DYNAMODB_TABLE=store
+AWS_REGION=us-east-1
+```
+
+> PostgreSQL no se elimina: cambia `DB_PROVIDER=postgres` para volver a Prisma/Postgres.
+
 ### 4) Correr
+
 ```bash
 pnpm serve:api   # http://localhost:3000/api
 pnpm serve:web   # http://localhost:4200
@@ -113,6 +143,7 @@ Ver `.env.example`. Incluye DB, JWT, Wompi sandbox keys, y fees.
 - La colección Postman base está en `docs/postman/`.
 
 ## Seguridad (OWASP / headers)
+
 - API usa `helmet()` para security headers.
 - CORS configurable por `ALLOWED_ORIGINS`.
 - Validación de entrada con `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`, `transform`) + DTOs `class-validator`.
@@ -121,17 +152,21 @@ Ver `.env.example`. Incluye DB, JWT, Wompi sandbox keys, y fees.
 - HTTPS en producción vía CloudFront / API Gateway.
 
 ## Deploy (Cloud)
+
 ### API (AWS Lambda)
+
 - Handler: `apps/api/src/lambda.ts` (Nest + `@codegenie/serverless-express`).
 - Config: `serverless.yml`.
 - Deploy: `pnpm deploy:api` (requiere credenciales AWS y `DATABASE_URL`).
 
 ### Web (S3 + CloudFront)
+
 - Build: `pnpm nx build web --skip-nx-cache`
 - Deploy: `pnpm deploy:web` (requiere `WEB_BUCKET` y `CLOUDFRONT_DISTRIBUTION_ID`).
 - Recomendado: CloudFront con origen S3 y behavior `/api/*` hacia API Gateway (mismo dominio/HTTPS).
 
 ### Comandos de calidad
+
 - `pnpm test:cov` (coverage > 80%)
 - `pnpm test:cov:file` (guarda reporte en `coverage/coverage-report.txt`)
 - `pnpm lint:no-any` (falla si existe `any` en código fuente)

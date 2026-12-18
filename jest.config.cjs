@@ -6,21 +6,27 @@ module.exports = {
   testMatch: ['**/*.spec.ts', '**/*.spec.tsx'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],
   transform: {
-    '^.+\\.(ts|tsx)$': ['ts-jest', {
-      tsconfig: {
-        module: 'commonjs',
-        moduleResolution: 'node',
-        esModuleInterop: true,
-        allowSyntheticDefaultImports: true,
-        jsx: 'react-jsx',
-        ignoreDeprecations: '6.0',
+    '^.+\\.(ts|tsx)$': [
+      'ts-jest',
+      {
+        tsconfig: {
+          module: 'commonjs',
+          moduleResolution: 'node',
+          esModuleInterop: true,
+          allowSyntheticDefaultImports: true,
+          jsx: 'react-jsx',
+          ignoreDeprecations: '6.0',
+        },
       },
-    }],
+    ],
   },
   moduleNameMapper: {
     '\\.(css|less|scss)$': '<rootDir>/test/mocks/styleMock.ts',
     '^@nestjs/common$': '<rootDir>/test/mocks/nestjs-common.ts',
     '^@nestjs/passport$': '<rootDir>/test/mocks/nestjs-common.ts',
+    '^@aws-sdk/client-dynamodb$':
+      '<rootDir>/test/mocks/aws-sdk-client-dynamodb.ts',
+    '^@aws-sdk/lib-dynamodb$': '<rootDir>/test/mocks/aws-sdk-lib-dynamodb.ts',
     '^@org/shared-api$': '<rootDir>/libs/shared/api/src/index.ts',
     '^@org/shared-utils$': '<rootDir>/libs/shared/utils/src/index.ts',
     '^@org/shared-ui$': '<rootDir>/libs/shared/ui/src/index.ts',

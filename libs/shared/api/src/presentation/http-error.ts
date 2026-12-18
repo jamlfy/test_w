@@ -10,7 +10,11 @@ import {
 import { DomainError } from '../domain/errors';
 
 export function toHttpException(err: DomainError): never {
-  const payload = { code: err.code, message: err.message, details: err.details };
+  const payload = {
+    code: err.code,
+    message: err.message,
+    details: err.details,
+  };
   switch (err.code) {
     case 'NOT_FOUND':
       throw new NotFoundException(payload);

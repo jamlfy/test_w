@@ -51,10 +51,20 @@ export function ProductCardView({
           </span>
         </div>
         <div className="meta">
-          <div><span className="label">Base fee</span><strong>{formatCOP(baseFeeInCents)}</strong></div>
-          <div><span className="label">Delivery</span><strong>{formatCOP(deliveryFeeInCents)}</strong></div>
+          <div>
+            <span className="label">Base fee</span>
+            <strong>{formatCOP(baseFeeInCents)}</strong>
+          </div>
+          <div>
+            <span className="label">Delivery</span>
+            <strong>{formatCOP(deliveryFeeInCents)}</strong>
+          </div>
         </div>
-        <button className="btn primary" disabled={product.stock < 1 || !canPay} onClick={onPay}>
+        <button
+          className="btn primary"
+          disabled={product.stock < 1 || !canPay}
+          onClick={onPay}
+        >
           Pay with credit card
         </button>
         {!canPay && <p className="hint">Signing in demo user...</p>}

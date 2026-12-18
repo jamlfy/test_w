@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
-import { PrismaService } from '@org/shared-api';
+import { DynamoDbService, PrismaService } from '@org/shared-api';
 import { AuthService } from './application/auth.service';
 import { AUTH_REPOSITORY } from './domain/user';
+import { DynamoAuthRepository } from './infrastructure/dynamo-auth.repository';
 import { JwtStrategy } from './infrastructure/jwt.strategy';
 import { PrismaAuthRepository } from './infrastructure/prisma-auth.repository';
 import { AuthController } from './presentation/auth.controller';
@@ -19,10 +20,17 @@ import { AuthController } from './presentation/auth.controller';
   controllers: [AuthController],
   providers: [
     PrismaService,
+    DynamoDbService,
     AuthService,
     JwtStrategy,
-    PrismaAuthRepository,
-    { provide: AUTH_REPOSITORY, useExisting: PrismaAuthRepository },
+    {
+      provide: AUTH_REPOSITORY,
+      useFactory: (prisma: PrismaService, dynamo: DynamoDbService) =>
+        process.env.DB_PROVIDER === 'dynamodb'
+          ? new DynamoAuthRepository(dynamo)
+          : new PrismaAuthRepository(prisma),
+      inject: [PrismaService, DynamoDbService],
+    },
   ],
   exports: [AuthService, JwtModule],
 })

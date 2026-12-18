@@ -32,8 +32,24 @@ jest.mock('../components/ResultView', () => ({
   ResultView: () => <div>ResultView</div>,
 }));
 
-const product = { id: 'p1', name: 'Prod', description: 'D', priceInCents: 1000, currency: 'COP', stock: 1, imageUrl: null };
-const config = { publicKey: 'pk', baseUrl: 'http://x', currency: 'COP', baseFeeInCents: 100, deliveryFeeInCents: 200, acceptanceToken: 'a', personalAuthToken: 'p' };
+const product = {
+  id: 'p1',
+  name: 'Prod',
+  description: 'D',
+  priceInCents: 1000,
+  currency: 'COP',
+  stock: 1,
+  imageUrl: null,
+};
+const config = {
+  publicKey: 'pk',
+  baseUrl: 'http://x',
+  currency: 'COP',
+  baseFeeInCents: 100,
+  deliveryFeeInCents: 200,
+  acceptanceToken: 'a',
+  personalAuthToken: 'p',
+};
 const api = {
   createTransaction: jest.fn(),
   payTransaction: jest.fn(),
@@ -44,11 +60,45 @@ const api = {
 function renderWithStep(step: string) {
   const base = checkoutReducer(undefined, { type: 'unknown' });
   const store = configureStore({
-    reducer: { checkout: checkoutReducer, auth: (s = { token: 't', user: null }) => s },
-    preloadedState: { checkout: { ...base, step, productId: 'p1', txId: 'tx1', reference: 'ref1', totalInCents: 1500, productAmountInCents: 1000, baseFeeInCents: 100, deliveryFeeInCents: 200, resultStatus: 'APPROVED', delivery: { name: 'Jane', email: 'j@j.com', phone: '1', addressLine: 'St', city: 'Bogota' }, cardMeta: { brand: 'VISA', last4: '4242' } } as never },
+    reducer: {
+      checkout: checkoutReducer,
+      auth: (s = { token: 't', user: null }) => s,
+    },
+    preloadedState: {
+      checkout: {
+        ...base,
+        step,
+        productId: 'p1',
+        txId: 'tx1',
+        reference: 'ref1',
+        totalInCents: 1500,
+        productAmountInCents: 1000,
+        baseFeeInCents: 100,
+        deliveryFeeInCents: 200,
+        resultStatus: 'APPROVED',
+        delivery: {
+          name: 'Jane',
+          email: 'j@j.com',
+          phone: '1',
+          addressLine: 'St',
+          city: 'Bogota',
+        },
+        cardMeta: { brand: 'VISA', last4: '4242' },
+      } as never,
+    },
   });
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<Provider store={store}><QueryClientProvider client={qc}><CheckoutFlowContainer product={product} config={config} api={api as never} /></QueryClientProvider></Provider>);
+  return render(
+    <Provider store={store}>
+      <QueryClientProvider client={qc}>
+        <CheckoutFlowContainer
+          product={product}
+          config={config}
+          api={api as never}
+        />
+      </QueryClientProvider>
+    </Provider>,
+  );
 }
 
 describe('CheckoutFlowContainer', () => {

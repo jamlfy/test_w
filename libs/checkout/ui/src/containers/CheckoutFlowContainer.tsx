@@ -2,10 +2,21 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useDispatch, useSelector } from 'react-redux';
 import { detectBrand, luhn, maskCard, validExpiry } from '@org/shared-utils';
-import { PaymentModalView, CardFormState } from '../components/PaymentModalView';
+import {
+  PaymentModalView,
+  CardFormState,
+} from '../components/PaymentModalView';
 import { SummaryView } from '../components/SummaryView';
 import { ResultView } from '../components/ResultView';
-import { resetCheckout, setCardMeta, setDelivery, setIdempotencyKey, setResult, setStep, setTx } from '../state/checkoutSlice';
+import {
+  resetCheckout,
+  setCardMeta,
+  setDelivery,
+  setIdempotencyKey,
+  setResult,
+  setStep,
+  setTx,
+} from '../state/checkoutSlice';
 import type { CheckoutUiState } from '../state/checkoutSlice';
 
 export interface CreateTransactionBody {
@@ -36,13 +47,29 @@ export interface PaymentConfigData {
 }
 
 export interface CheckoutApi {
-  createTransaction: (body: CreateTransactionBody) => Promise<TransactionResult>;
-  payTransaction: (id: string, body: PayTransactionBody) => Promise<TransactionResult>;
+  createTransaction: (
+    body: CreateTransactionBody,
+  ) => Promise<TransactionResult>;
+  payTransaction: (
+    id: string,
+    body: PayTransactionBody,
+  ) => Promise<TransactionResult>;
   getTransaction: (id: string) => Promise<TransactionResult>;
   getPaymentConfig: () => Promise<PaymentConfigData>;
 }
 
-type RootLike = { checkout: CheckoutUiState; auth: { token: string | null; user: { id: string; email: string; name: string; customerId: string | null } | null } };
+type RootLike = {
+  checkout: CheckoutUiState;
+  auth: {
+    token: string | null;
+    user: {
+      id: string;
+      email: string;
+      name: string;
+      customerId: string | null;
+    } | null;
+  };
+};
 
 export function CheckoutFlowContainer({
   product,
@@ -57,7 +84,12 @@ export function CheckoutFlowContainer({
   const queryClient = useQueryClient();
   const checkout = useSelector((s: RootLike) => s.checkout);
   const auth = useSelector((s: RootLike) => s.auth);
-  const [card, setCard] = useState<CardFormState>({ number: '', name: '', exp: '', cvc: '' });
+  const [card, setCard] = useState<CardFormState>({
+    number: '',
+    name: '',
+    exp: '',
+    cvc: '',
+  });
   const [formError, setFormError] = useState<string | null>(null);
   const [localPayError, setLocalPayError] = useState<string | null>(null);
 
@@ -67,19 +99,33 @@ export function CheckoutFlowContainer({
 
   // recovery after refresh
   useEffect(() => {
-    if (auth.token && checkout.txId && (checkout.step === 'PROCESSING' || checkout.step === 'RESULT' || checkout.step === 'SUMMARY')) {
-      api.getTransaction(checkout.txId).then((tx) => {
-        dispatch(setTx({ txId: tx.id, reference: tx.reference }));
-        if (['APPROVED', 'DECLINED', 'ERROR', 'VOIDED'].includes(tx.status)) {
-          dispatch(setResult({ status: tx.status, error: tx.errorMessage }));
-          dispatch(setStep('RESULT'));
-          queryClient.invalidateQueries({ queryKey: ['product', product.id] });
-        } else if (tx.status === 'PENDING' && checkout.step === 'PROCESSING') {
-          dispatch(setStep('SUMMARY'));
-        }
-      }).catch(() => {});
+    if (
+      auth.token &&
+      checkout.txId &&
+      (checkout.step === 'PROCESSING' ||
+        checkout.step === 'RESULT' ||
+        checkout.step === 'SUMMARY')
+    ) {
+      api
+        .getTransaction(checkout.txId)
+        .then((tx) => {
+          dispatch(setTx({ txId: tx.id, reference: tx.reference }));
+          if (['APPROVED', 'DECLINED', 'ERROR', 'VOIDED'].includes(tx.status)) {
+            dispatch(setResult({ status: tx.status, error: tx.errorMessage }));
+            dispatch(setStep('RESULT'));
+            queryClient.invalidateQueries({
+              queryKey: ['product', product.id],
+            });
+          } else if (
+            tx.status === 'PENDING' &&
+            checkout.step === 'PROCESSING'
+          ) {
+            dispatch(setStep('SUMMARY'));
+          }
+        })
+        .catch(() => {});
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth.token]);
 
   const createTx = useMutation({
@@ -90,35 +136,64 @@ export function CheckoutFlowContainer({
         productId: product.id,
         quantity: 1,
         idempotencyKey: key,
-        delivery: { addressLine: checkout.delivery.addressLine, city: checkout.delivery.city },
-        customer: { name: checkout.delivery.name, phone: checkout.delivery.phone },
+        delivery: {
+          addressLine: checkout.delivery.addressLine,
+          city: checkout.delivery.city,
+        },
+        customer: {
+          name: checkout.delivery.name,
+          phone: checkout.delivery.phone,
+        },
       });
     },
-    onSuccess: (tx) => { dispatch(setTx({ txId: tx.id, reference: tx.reference })); dispatch(setStep('SUMMARY')); },
+    onSuccess: (tx) => {
+      dispatch(setTx({ txId: tx.id, reference: tx.reference }));
+      dispatch(setStep('SUMMARY'));
+    },
     onError: (e: Error) => setFormError(e.message),
   });
 
   const pay = useMutation({
     mutationFn: async () => {
       if (!checkout.txId) throw new Error('No transaction');
-      const tokenRes = await fetch(`${config?.baseUrl || 'https://api-sandbox.co.uat.wompi.dev/v1'}/tokens/cards`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config?.publicKey}` },
-        body: JSON.stringify({
-          number: card.number.replace(/\s+/g, ''),
-          cvc: card.cvc,
-          exp_month: card.exp.split('/')[0],
-          exp_year: card.exp.split('/')[1],
-          card_holder: card.name,
-        }),
-      });
-      const tokenData = (await tokenRes.json()) as { data?: { id?: string; brand?: string }; error?: { reason?: string; messages?: { number?: string[] } } };
+      const tokenRes = await fetch(
+        `${config?.baseUrl || 'https://api-sandbox.co.uat.wompi.dev/v1'}/tokens/cards`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${config?.publicKey}`,
+          },
+          body: JSON.stringify({
+            number: card.number.replace(/\s+/g, ''),
+            cvc: card.cvc,
+            exp_month: card.exp.split('/')[0],
+            exp_year: card.exp.split('/')[1],
+            card_holder: card.name,
+          }),
+        },
+      );
+      const tokenData = (await tokenRes.json()) as {
+        data?: { id?: string; brand?: string };
+        error?: { reason?: string; messages?: { number?: string[] } };
+      };
       const cardToken = tokenData?.data?.id;
-      if (!tokenRes.ok || !cardToken) throw new Error(tokenData?.error?.reason || tokenData?.error?.messages?.number?.[0] || 'Card tokenization failed');
-      const brand = detectBrand(card.number) || tokenData?.data?.brand || 'CARD';
+      if (!tokenRes.ok || !cardToken)
+        throw new Error(
+          tokenData?.error?.reason ||
+            tokenData?.error?.messages?.number?.[0] ||
+            'Card tokenization failed',
+        );
+      const brand =
+        detectBrand(card.number) || tokenData?.data?.brand || 'CARD';
       const last4 = maskCard(card.number);
       dispatch(setCardMeta({ brand, last4 }));
-      return api.payTransaction(checkout.txId, { cardToken, acceptanceToken: config?.acceptanceToken, paymentBrand: brand, paymentLast4: last4 });
+      return api.payTransaction(checkout.txId, {
+        cardToken,
+        acceptanceToken: config?.acceptanceToken,
+        paymentBrand: brand,
+        paymentLast4: last4,
+      });
     },
     onSuccess: (tx) => {
       dispatch(setResult({ status: tx.status, error: tx.errorMessage }));
@@ -126,15 +201,20 @@ export function CheckoutFlowContainer({
       queryClient.invalidateQueries({ queryKey: ['product', product.id] });
       setCard({ number: '', name: '', exp: '', cvc: '' });
     },
-    onError: (e: Error) => { setLocalPayError(e.message); dispatch(setStep('SUMMARY')); },
+    onError: (e: Error) => {
+      setLocalPayError(e.message);
+      dispatch(setStep('SUMMARY'));
+    },
   });
 
   const validate = () => {
     const d = checkout.delivery;
     const phoneDigits = d.phone.replace(/\D/g, '');
-    if (!d.name || !d.email || !d.phone || !d.addressLine || !d.city) return 'Complete all delivery fields.';
+    if (!d.name || !d.email || !d.phone || !d.addressLine || !d.city)
+      return 'Complete all delivery fields.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Invalid email.';
-    if (phoneDigits.length < 8 || phoneDigits.length > 15) return 'Invalid phone number.';
+    if (phoneDigits.length < 8 || phoneDigits.length > 15)
+      return 'Invalid phone number.';
     const num = card.number.replace(/\s+/g, '');
     if (num.length < 13 || !luhn(num)) return 'Invalid card number.';
     if (!detectBrand(num)) return 'Only VISA or MasterCard are accepted.';
@@ -146,13 +226,26 @@ export function CheckoutFlowContainer({
 
   const onSubmitPaymentForm = () => {
     const err = validate();
-    if (err) { setFormError(err); return; }
+    if (err) {
+      setFormError(err);
+      return;
+    }
     setFormError(null);
     createTx.mutate();
   };
 
-  const onPay = () => { setLocalPayError(null); dispatch(setStep('PROCESSING')); pay.mutate(); };
-  const onBackToProduct = () => { dispatch(resetCheckout()); queryClient.invalidateQueries({ queryKey: ['product', product.id] }); setCard({ number: '', name: '', exp: '', cvc: '' }); setFormError(null); setLocalPayError(null); };
+  const onPay = () => {
+    setLocalPayError(null);
+    dispatch(setStep('PROCESSING'));
+    pay.mutate();
+  };
+  const onBackToProduct = () => {
+    dispatch(resetCheckout());
+    queryClient.invalidateQueries({ queryKey: ['product', product.id] });
+    setCard({ number: '', name: '', exp: '', cvc: '' });
+    setFormError(null);
+    setLocalPayError(null);
+  };
 
   if (checkout.step === 'PAYMENT') {
     return (
@@ -179,10 +272,21 @@ export function CheckoutFlowContainer({
         deliveryFeeInCents={deliveryFee}
         totalInCents={total}
         delivery={checkout.delivery}
-        cardMeta={checkout.cardMeta ?? (card.number ? { brand: detectBrand(card.number) || 'CARD', last4: maskCard(card.number) } : null)}
+        cardMeta={
+          checkout.cardMeta ??
+          (card.number
+            ? {
+                brand: detectBrand(card.number) || 'CARD',
+                last4: maskCard(card.number),
+              }
+            : null)
+        }
         reference={checkout.reference}
         processing={checkout.step === 'PROCESSING' || pay.isPending}
-        error={localPayError || (pay.error instanceof Error ? pay.error.message : null)}
+        error={
+          localPayError ||
+          (pay.error instanceof Error ? pay.error.message : null)
+        }
         canPay={!!checkout.txId}
         onBack={() => dispatch(setStep('PAYMENT'))}
         onPay={onPay}
@@ -191,7 +295,15 @@ export function CheckoutFlowContainer({
   }
 
   if (checkout.step === 'RESULT') {
-    return <ResultView status={checkout.resultStatus} error={checkout.error} reference={checkout.reference} totalInCents={total} onBack={onBackToProduct} />;
+    return (
+      <ResultView
+        status={checkout.resultStatus}
+        error={checkout.error}
+        reference={checkout.reference}
+        totalInCents={total}
+        onBack={onBackToProduct}
+      />
+    );
   }
 
   return null;

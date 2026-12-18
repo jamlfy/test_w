@@ -1,4 +1,12 @@
-import { conflict, DomainError, forbidden, notFound, outOfStock, unauthorized, validation } from './errors';
+import {
+  conflict,
+  DomainError,
+  forbidden,
+  notFound,
+  outOfStock,
+  unauthorized,
+  validation,
+} from './errors';
 
 describe('DomainError helpers', () => {
   it('base: creates a not found error', () => {

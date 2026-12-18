@@ -1,20 +1,93 @@
 import { CheckoutService } from './checkout.service';
 
 describe('CheckoutService', () => {
-  const product = { id: 'p1', name: 'P', description: 'D', priceInCents: 1000, currency: 'COP', stock: 5, imageUrl: null };
-  const tx = { id: 't1', reference: 'ref1', productId: 'p1', customerId: 'c1', quantity: 1, productAmountInCents: 1000, baseFeeInCents: 500000, deliveryFeeInCents: 900000, totalInCents: 1401000, status: 'PENDING', wompiTransactionId: null, wompiStatus: null, paymentBrand: null, paymentLast4: null, idempotencyKey: 'k1', errorMessage: null, createdAt: new Date() };
+  const product = {
+    id: 'p1',
+    name: 'P',
+    description: 'D',
+    priceInCents: 1000,
+    currency: 'COP',
+    stock: 5,
+    imageUrl: null,
+  };
+  const tx = {
+    id: 't1',
+    reference: 'ref1',
+    productId: 'p1',
+    customerId: 'c1',
+    quantity: 1,
+    productAmountInCents: 1000,
+    baseFeeInCents: 500000,
+    deliveryFeeInCents: 900000,
+    totalInCents: 1401000,
+    status: 'PENDING',
+    wompiTransactionId: null,
+    wompiStatus: null,
+    paymentBrand: null,
+    paymentLast4: null,
+    idempotencyKey: 'k1',
+    errorMessage: null,
+    createdAt: new Date(),
+  };
 
   function make() {
-    const txRepo = { findById: jest.fn(), findByIdempotencyKey: jest.fn(), findByReference: jest.fn(), createPending: jest.fn(), updateResult: jest.fn() };
-    const productRepo = { findAll: jest.fn(), findById: jest.fn(), reserveStockAtomic: jest.fn(), releaseStockAtomic: jest.fn() };
-    const deliveryRepo = { createPending: jest.fn(), assignByTransaction: jest.fn(), cancelByTransaction: jest.fn(), findById: jest.fn(), findByTransaction: jest.fn() };
-    const paymentGateway = { getAcceptanceToken: jest.fn(), chargeCard: jest.fn(), getTransaction: jest.fn() };
-    const eventBus = { publish: jest.fn(), publishAll: jest.fn(), subscribe: jest.fn() };
-    const service = new CheckoutService(txRepo as never, productRepo as never, deliveryRepo as never, paymentGateway as never, eventBus as never);
-    return { service, txRepo, productRepo, deliveryRepo, paymentGateway, eventBus };
+    const txRepo = {
+      findById: jest.fn(),
+      findByIdempotencyKey: jest.fn(),
+      findByReference: jest.fn(),
+      createPending: jest.fn(),
+      updateResult: jest.fn(),
+    };
+    const productRepo = {
+      findAll: jest.fn(),
+      findById: jest.fn(),
+      reserveStockAtomic: jest.fn(),
+      releaseStockAtomic: jest.fn(),
+    };
+    const deliveryRepo = {
+      createPending: jest.fn(),
+      assignByTransaction: jest.fn(),
+      cancelByTransaction: jest.fn(),
+      findById: jest.fn(),
+      findByTransaction: jest.fn(),
+    };
+    const paymentGateway = {
+      getAcceptanceToken: jest.fn(),
+      chargeCard: jest.fn(),
+      getTransaction: jest.fn(),
+    };
+    const eventBus = {
+      publish: jest.fn(),
+      publishAll: jest.fn(),
+      subscribe: jest.fn(),
+    };
+    const service = new CheckoutService(
+      txRepo as never,
+      productRepo as never,
+      deliveryRepo as never,
+      paymentGateway as never,
+      eventBus as never,
+    );
+    return {
+      service,
+      txRepo,
+      productRepo,
+      deliveryRepo,
+      paymentGateway,
+      eventBus,
+    };
   }
 
-  const baseInput = { productId: 'p1', quantity: 1, idempotencyKey: 'k1', customerId: 'c1', customerEmail: 'a@a.com', customerName: 'A', customerPhone: '1', delivery: { addressLine: 'Calle 1', city: 'Bogota' } };
+  const baseInput = {
+    productId: 'p1',
+    quantity: 1,
+    idempotencyKey: 'k1',
+    customerId: 'c1',
+    customerEmail: 'a@a.com',
+    customerName: 'A',
+    customerPhone: '1',
+    delivery: { addressLine: 'Calle 1', city: 'Bogota' },
+  };
 
   describe('createPending', () => {
     it('missing required fields', async () => {
@@ -29,7 +102,10 @@ describe('CheckoutService', () => {
     });
     it('missing delivery', async () => {
       const { service } = make();
-      const r = await service.createPending({ ...baseInput, delivery: { addressLine: '', city: '' } });
+      const r = await service.createPending({
+        ...baseInput,
+        delivery: { addressLine: '', city: '' },
+      });
       expect(r.isErr()).toBe(true);
     });
     it('idempotency already exists -> returns existing', async () => {
@@ -67,7 +143,9 @@ describe('CheckoutService', () => {
     });
     it('catch P2002 and existing again -> returns existing', async () => {
       const { service, txRepo, productRepo } = make();
-      txRepo.findByIdempotencyKey.mockResolvedValueOnce(null).mockResolvedValueOnce(tx);
+      txRepo.findByIdempotencyKey
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(tx);
       productRepo.findById.mockResolvedValue(product);
       productRepo.reserveStockAtomic.mockResolvedValue(true);
       txRepo.createPending.mockRejectedValue({ code: 'P2002' });
@@ -77,7 +155,9 @@ describe('CheckoutService', () => {
     });
     it('catch P2002 but no existing again -> validation error', async () => {
       const { service, txRepo, productRepo } = make();
-      txRepo.findByIdempotencyKey.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
+      txRepo.findByIdempotencyKey
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null);
       productRepo.findById.mockResolvedValue(product);
       productRepo.reserveStockAtomic.mockResolvedValue(true);
       txRepo.createPending.mockRejectedValue({ code: 'P2002' });
@@ -87,7 +167,13 @@ describe('CheckoutService', () => {
   });
 
   describe('processPayment', () => {
-    const payInput = { transactionId: 't1', customerId: 'c1', customerEmail: 'a@a.com', cardToken: 'tok', acceptanceToken: 'acc' };
+    const payInput = {
+      transactionId: 't1',
+      customerId: 'c1',
+      customerEmail: 'a@a.com',
+      cardToken: 'tok',
+      acceptanceToken: 'acc',
+    };
 
     it('missing tokens', async () => {
       const { service } = make();
@@ -119,28 +205,58 @@ describe('CheckoutService', () => {
       expect(r.isErr()).toBe(true);
     });
     it('gateway returns PENDING then APPROVED (poll)', async () => {
+      jest.useFakeTimers();
       const { service, txRepo, paymentGateway, deliveryRepo } = make();
       txRepo.findById.mockResolvedValue(tx);
-      paymentGateway.chargeCard.mockResolvedValue({ id: 'w1', status: 'PENDING', reference: 'ref1' });
-      paymentGateway.getTransaction.mockResolvedValue({ id: 'w1', status: 'APPROVED', reference: 'ref1' });
+      paymentGateway.chargeCard.mockResolvedValue({
+        id: 'w1',
+        status: 'PENDING',
+        reference: 'ref1',
+      });
+      paymentGateway.getTransaction
+        .mockResolvedValueOnce({
+          id: 'w1',
+          status: 'PENDING',
+          reference: 'ref1',
+        })
+        .mockResolvedValueOnce({
+          id: 'w1',
+          status: 'APPROVED',
+          reference: 'ref1',
+        });
       txRepo.updateResult.mockResolvedValue({ ...tx, status: 'APPROVED' });
-      const r = await service.processPayment(payInput);
+
+      const promise = service.processPayment(payInput);
+      await jest.advanceTimersByTimeAsync(1500);
+      const r = await promise;
+
       expect(r.isOk()).toBe(true);
+      expect(paymentGateway.getTransaction).toHaveBeenCalledTimes(2);
       expect(deliveryRepo.assignByTransaction).toHaveBeenCalledWith('t1');
+      jest.useRealTimers();
     });
     it('gateway returns APPROVED', async () => {
       const { service, txRepo, paymentGateway, deliveryRepo } = make();
       txRepo.findById.mockResolvedValue(tx);
-      paymentGateway.chargeCard.mockResolvedValue({ id: 'w1', status: 'APPROVED', reference: 'ref1' });
+      paymentGateway.chargeCard.mockResolvedValue({
+        id: 'w1',
+        status: 'APPROVED',
+        reference: 'ref1',
+      });
       txRepo.updateResult.mockResolvedValue({ ...tx, status: 'APPROVED' });
       const r = await service.processPayment(payInput);
       expect(r.isOk()).toBe(true);
       expect(deliveryRepo.assignByTransaction).toHaveBeenCalled();
     });
     it('gateway returns DECLINED', async () => {
-      const { service, txRepo, paymentGateway, productRepo, deliveryRepo } = make();
+      const { service, txRepo, paymentGateway, productRepo, deliveryRepo } =
+        make();
       txRepo.findById.mockResolvedValue(tx);
-      paymentGateway.chargeCard.mockResolvedValue({ id: 'w1', status: 'DECLINED', reference: 'ref1' });
+      paymentGateway.chargeCard.mockResolvedValue({
+        id: 'w1',
+        status: 'DECLINED',
+        reference: 'ref1',
+      });
       txRepo.updateResult.mockResolvedValue({ ...tx, status: 'DECLINED' });
       const r = await service.processPayment(payInput);
       expect(r.isOk()).toBe(true);
@@ -162,19 +278,31 @@ describe('CheckoutService', () => {
     it('tx not found', async () => {
       const { service, txRepo } = make();
       txRepo.findById.mockResolvedValue(null);
-      const r = await service.getById('t1', { id: 'u1', role: 'CUSTOMER', customerId: 'c1' });
+      const r = await service.getById('t1', {
+        id: 'u1',
+        role: 'CUSTOMER',
+        customerId: 'c1',
+      });
       expect(r.isErr()).toBe(true);
     });
     it('not owner or admin', async () => {
       const { service, txRepo } = make();
       txRepo.findById.mockResolvedValue(tx);
-      const r = await service.getById('t1', { id: 'u2', role: 'CUSTOMER', customerId: 'c2' });
+      const r = await service.getById('t1', {
+        id: 'u2',
+        role: 'CUSTOMER',
+        customerId: 'c2',
+      });
       expect(r.isErr()).toBe(true);
     });
     it('success returns tx', async () => {
       const { service, txRepo } = make();
       txRepo.findById.mockResolvedValue(tx);
-      const r = await service.getById('t1', { id: 'u1', role: 'CUSTOMER', customerId: 'c1' });
+      const r = await service.getById('t1', {
+        id: 'u1',
+        role: 'CUSTOMER',
+        customerId: 'c1',
+      });
       expect(r.isOk()).toBe(true);
     });
   });

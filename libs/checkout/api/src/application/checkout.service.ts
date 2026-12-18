@@ -1,20 +1,33 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { err, ok, Result } from 'neverthrow';
 import { randomUUID } from 'crypto';
-import { DomainError, forbidden, invalidState, notFound, outOfStock, validation } from '@org/shared-api';
+import {
+  DomainError,
+  forbidden,
+  invalidState,
+  notFound,
+  outOfStock,
+  validation,
+} from '@org/shared-api';
 import { EVENT_BUS, EventBus } from '@org/shared-api';
 import { makeEvent } from '@org/shared-api';
 import { PRODUCT_REPOSITORY, ProductRepository } from '@org/catalog-api';
 import { DELIVERY_REPOSITORY, DeliveryRepository } from '@org/delivery-api';
 import { PAYMENT_GATEWAY, PaymentGateway } from '@org/payment-api';
-import { TRANSACTION_REPOSITORY, Transaction, TransactionRepository } from '../domain/transaction';
+import {
+  TRANSACTION_REPOSITORY,
+  Transaction,
+  TransactionRepository,
+} from '../domain/transaction';
 
 @Injectable()
 export class CheckoutService {
   constructor(
-    @Inject(TRANSACTION_REPOSITORY) private readonly txRepo: TransactionRepository,
+    @Inject(TRANSACTION_REPOSITORY)
+    private readonly txRepo: TransactionRepository,
     @Inject(PRODUCT_REPOSITORY) private readonly productRepo: ProductRepository,
-    @Inject(DELIVERY_REPOSITORY) private readonly deliveryRepo: DeliveryRepository,
+    @Inject(DELIVERY_REPOSITORY)
+    private readonly deliveryRepo: DeliveryRepository,
     @Inject(PAYMENT_GATEWAY) private readonly paymentGateway: PaymentGateway,
     @Inject(EVENT_BUS) private readonly eventBus: EventBus,
   ) {}
@@ -30,11 +43,15 @@ export class CheckoutService {
     delivery: { addressLine: string; city: string };
   }): Promise<Result<Transaction, DomainError>> {
     const quantity = Number(input.quantity || 1);
-    if (!input.productId || !input.idempotencyKey) return err(validation('Missing required fields'));
+    if (!input.productId || !input.idempotencyKey)
+      return err(validation('Missing required fields'));
     if (quantity < 1) return err(validation('Quantity must be >= 1'));
-    if (!input.delivery?.addressLine || !input.delivery?.city) return err(validation('Delivery info is required'));
+    if (!input.delivery?.addressLine || !input.delivery?.city)
+      return err(validation('Delivery info is required'));
 
-    const existing = await this.txRepo.findByIdempotencyKey(input.idempotencyKey);
+    const existing = await this.txRepo.findByIdempotencyKey(
+      input.idempotencyKey,
+    );
     if (existing) return ok(existing);
 
     const product = await this.productRepo.findById(input.productId);
@@ -43,9 +60,13 @@ export class CheckoutService {
     const baseFeeInCents = Number(process.env.BASE_FEE_CENTS || 500000);
     const deliveryFeeInCents = Number(process.env.DELIVERY_FEE_CENTS || 900000);
     const productAmountInCents = product.priceInCents * quantity;
-    const totalInCents = productAmountInCents + baseFeeInCents + deliveryFeeInCents;
+    const totalInCents =
+      productAmountInCents + baseFeeInCents + deliveryFeeInCents;
 
-    const reserved = await this.productRepo.reserveStockAtomic(product.id, quantity);
+    const reserved = await this.productRepo.reserveStockAtomic(
+      product.id,
+      quantity,
+    );
     if (!reserved) return err(outOfStock('Not enough stock available'));
 
     const reference = `tx_${randomUUID().replace(/-/g, '').slice(0, 16)}`;
@@ -71,13 +92,23 @@ export class CheckoutService {
         addressLine: input.delivery.addressLine,
         city: input.delivery.city,
       });
-      await this.eventBus.publish(makeEvent('TransactionPendingCreated', 'Transaction', tx.id, { txId: tx.id, reference: tx.reference }));
+      await this.eventBus.publish(
+        makeEvent('TransactionPendingCreated', 'Transaction', tx.id, {
+          txId: tx.id,
+          reference: tx.reference,
+        }),
+      );
       return ok(tx);
     } catch (e: unknown) {
       await this.productRepo.releaseStockAtomic(product.id, quantity);
-      const code = typeof e === 'object' && e !== null && 'code' in e ? String((e as { code?: unknown }).code) : undefined;
+      const code =
+        typeof e === 'object' && e !== null && 'code' in e
+          ? String((e as { code?: unknown }).code)
+          : undefined;
       if (code === 'P2002') {
-        const again = await this.txRepo.findByIdempotencyKey(input.idempotencyKey);
+        const again = await this.txRepo.findByIdempotencyKey(
+          input.idempotencyKey,
+        );
         if (again) return ok(again);
       }
       const message = e instanceof Error ? e.message : 'Unknown error';
@@ -94,14 +125,18 @@ export class CheckoutService {
     paymentBrand?: string;
     paymentLast4?: string;
   }): Promise<Result<Transaction, DomainError>> {
-    if (!input.cardToken || !input.acceptanceToken) return err(validation('Missing payment token'));
+    if (!input.cardToken || !input.acceptanceToken)
+      return err(validation('Missing payment token'));
     const tx = await this.txRepo.findById(input.transactionId);
     if (!tx) return err(notFound('Transaction not found'));
-    if (tx.customerId !== input.customerId) return err(forbidden('You cannot access this transaction'));
+    if (tx.customerId !== input.customerId)
+      return err(forbidden('You cannot access this transaction'));
 
     if (tx.status === 'APPROVED') return ok(tx);
     if (tx.status === 'DECLINED' || tx.status === 'VOIDED') {
-      return err(invalidState('Transaction already finalized', { status: tx.status }));
+      return err(
+        invalidState('Transaction already finalized', { status: tx.status }),
+      );
     }
 
     try {
@@ -130,12 +165,22 @@ export class CheckoutService {
           errorMessage: null,
         });
         await this.deliveryRepo.assignByTransaction(tx.id);
-        await this.eventBus.publish(makeEvent('PaymentApproved', 'Transaction', tx.id, { txId: tx.id, wompiId: final.id }));
+        await this.eventBus.publish(
+          makeEvent('PaymentApproved', 'Transaction', tx.id, {
+            txId: tx.id,
+            wompiId: final.id,
+          }),
+        );
         return ok(updated);
       }
 
       // DECLINED / ERROR / VOIDED
-      const status: 'DECLINED' | 'VOIDED' | 'ERROR' = final.status === 'DECLINED' ? 'DECLINED' : final.status === 'VOIDED' ? 'VOIDED' : 'ERROR';
+      const status: 'DECLINED' | 'VOIDED' | 'ERROR' =
+        final.status === 'DECLINED'
+          ? 'DECLINED'
+          : final.status === 'VOIDED'
+            ? 'VOIDED'
+            : 'ERROR';
       const updated = await this.txRepo.updateResult(tx.id, {
         status,
         wompiTransactionId: final.id,
@@ -146,24 +191,43 @@ export class CheckoutService {
       });
       await this.productRepo.releaseStockAtomic(tx.productId, tx.quantity);
       await this.deliveryRepo.cancelByTransaction(tx.id);
-      await this.eventBus.publish(makeEvent('PaymentFailed', 'Transaction', tx.id, { txId: tx.id, status: final.status }));
+      await this.eventBus.publish(
+        makeEvent('PaymentFailed', 'Transaction', tx.id, {
+          txId: tx.id,
+          status: final.status,
+        }),
+      );
       return ok(updated);
     } catch (e: unknown) {
-      const errObj = e as { response?: { data?: { error?: { reason?: string } } }; message?: string };
+      const errObj = e as {
+        response?: { data?: { error?: { reason?: string } } };
+        message?: string;
+      };
       const updated = await this.txRepo.updateResult(tx.id, {
         status: 'ERROR',
-        errorMessage: errObj?.response?.data?.error?.reason || errObj?.message || 'Payment provider error',
+        errorMessage:
+          errObj?.response?.data?.error?.reason ||
+          errObj?.message ||
+          'Payment provider error',
         paymentBrand: input.paymentBrand ?? null,
         paymentLast4: input.paymentLast4 ?? null,
       });
       await this.productRepo.releaseStockAtomic(tx.productId, tx.quantity);
       await this.deliveryRepo.cancelByTransaction(tx.id);
-      await this.eventBus.publish(makeEvent('PaymentFailed', 'Transaction', tx.id, { txId: tx.id, error: updated.errorMessage }));
+      await this.eventBus.publish(
+        makeEvent('PaymentFailed', 'Transaction', tx.id, {
+          txId: tx.id,
+          error: updated.errorMessage,
+        }),
+      );
       return ok(updated);
     }
   }
 
-  async getById(transactionId: string, requester: { id: string; role: string; customerId: string | null }): Promise<Result<Transaction, DomainError>> {
+  async getById(
+    transactionId: string,
+    requester: { id: string; role: string; customerId: string | null },
+  ): Promise<Result<Transaction, DomainError>> {
     const tx = await this.txRepo.findById(transactionId);
     if (!tx) return err(notFound('Transaction not found'));
     if (requester.role !== 'ADMIN' && tx.customerId !== requester.customerId) {

@@ -16,7 +16,10 @@ export interface WompiChargeResult {
 }
 
 export interface PaymentGateway {
-  getAcceptanceToken(): Promise<{ acceptanceToken: string; personalAuthToken: string }>;
+  getAcceptanceToken(): Promise<{
+    acceptanceToken: string;
+    personalAuthToken: string;
+  }>;
   chargeCard(input: WompiCardChargeInput): Promise<WompiChargeResult>;
   getTransaction(id: string): Promise<WompiChargeResult>;
 }

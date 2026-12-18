@@ -13,7 +13,12 @@ describe('store auth', () => {
   it('returns parsed auth state when localStorage contains valid auth', async () => {
     const auth = {
       token: 'jwt-token',
-      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+      user: {
+        id: 'u1',
+        name: 'Jane',
+        email: 'jane@mail.com',
+        customerId: 'c1',
+      },
     };
     localStorage.setItem('auth', JSON.stringify(auth));
 
@@ -34,7 +39,12 @@ describe('store auth', () => {
     const { store, setAuth } = await import('./store');
     const auth = {
       token: 'jwt-token',
-      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+      user: {
+        id: 'u1',
+        name: 'Jane',
+        email: 'jane@mail.com',
+        customerId: 'c1',
+      },
     };
 
     store.dispatch(setAuth(auth));
@@ -47,7 +57,12 @@ describe('store auth', () => {
     const { store, setAuth, logout } = await import('./store');
     const auth = {
       token: 'jwt-token',
-      user: { id: 'u1', name: 'Jane', email: 'jane@mail.com', customerId: 'c1' },
+      user: {
+        id: 'u1',
+        name: 'Jane',
+        email: 'jane@mail.com',
+        customerId: 'c1',
+      },
     };
 
     store.dispatch(setAuth(auth));

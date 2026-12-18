@@ -12,8 +12,17 @@ export interface Product {
   imageUrl: string | null;
 }
 
-export interface AuthUserDto { id: string; name: string; email: string; customerId: string | null; role?: string; }
-export interface AuthResponse { accessToken: string; user: AuthUserDto; }
+export interface AuthUserDto {
+  id: string;
+  name: string;
+  email: string;
+  customerId: string | null;
+  role?: string;
+}
+export interface AuthResponse {
+  accessToken: string;
+  user: AuthUserDto;
+}
 export interface PaymentConfig {
   publicKey: string;
   baseUrl: string;
@@ -49,7 +58,10 @@ export interface PayTransactionInput {
   paymentLast4?: string;
 }
 
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function api<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
   const token = store.getState().auth.token;
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -69,12 +81,26 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
 export const getProduct = (id: string) => api<Product>(`/products/${id}`);
 export const listProducts = () => api<Product[]>(`/products`);
 export const login = (email: string, password: string) =>
-  api<AuthResponse>(`/auth/login`, { method: 'POST', body: JSON.stringify({ email, password }) });
-export const register = (body: Record<string, string>) => api<AuthResponse>(`/auth/register`, { method: 'POST', body: JSON.stringify(body) });
+  api<AuthResponse>(`/auth/login`, {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+export const register = (body: Record<string, string>) =>
+  api<AuthResponse>(`/auth/register`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
 export const getMe = () => api<AuthUserDto>(`/auth/me`);
 export const getPaymentConfig = () => api<PaymentConfig>(`/payments/config`);
 export const createTransaction = (body: CreateTransactionInput) =>
-  api<TransactionDto>(`/transactions`, { method: 'POST', body: JSON.stringify(body) });
+  api<TransactionDto>(`/transactions`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
 export const payTransaction = (id: string, body: PayTransactionInput) =>
-  api<TransactionDto>(`/transactions/${id}/pay`, { method: 'POST', body: JSON.stringify(body) });
-export const getTransaction = (id: string) => api<TransactionDto>(`/transactions/${id}`);
+  api<TransactionDto>(`/transactions/${id}/pay`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+export const getTransaction = (id: string) =>
+  api<TransactionDto>(`/transactions/${id}`);

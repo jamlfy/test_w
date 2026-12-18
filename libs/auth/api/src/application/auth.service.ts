@@ -2,8 +2,18 @@ import { Inject, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { err, ok, Result } from 'neverthrow';
-import { conflict, DomainError, unauthorized, validation } from '@org/shared-api';
-import { AUTH_REPOSITORY, AuthRepository, AuthUser, UserRecord } from '../domain/user';
+import {
+  conflict,
+  DomainError,
+  unauthorized,
+  validation,
+} from '@org/shared-api';
+import {
+  AUTH_REPOSITORY,
+  AuthRepository,
+  AuthUser,
+  UserRecord,
+} from '../domain/user';
 
 export interface AuthTokens {
   accessToken: string;
@@ -26,7 +36,9 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  async register(input: RegisterInput): Promise<Result<AuthTokens, DomainError>> {
+  async register(
+    input: RegisterInput,
+  ): Promise<Result<AuthTokens, DomainError>> {
     if (!input.email || !input.password || !input.name) {
       return err(validation('Missing required fields'));
     }
@@ -49,7 +61,10 @@ export class AuthService {
     return ok(this.issue(user));
   }
 
-  async login(email: string, password: string): Promise<Result<AuthTokens, DomainError>> {
+  async login(
+    email: string,
+    password: string,
+  ): Promise<Result<AuthTokens, DomainError>> {
     const user = await this.repo.findByEmail(email.toLowerCase());
     if (!user) return err(unauthorized('Invalid credentials'));
     const valid = await bcrypt.compare(password, user.passwordHash);
@@ -72,7 +87,12 @@ export class AuthService {
       role: user.role,
       customerId: user.customerId ?? null,
     };
-    const accessToken = this.jwt.sign({ sub: user.id, email: user.email, role: user.role, customerId: safe.customerId });
+    const accessToken = this.jwt.sign({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+      customerId: safe.customerId,
+    });
     return { accessToken, user: safe };
   }
 }

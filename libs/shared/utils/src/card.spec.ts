@@ -1,4 +1,10 @@
-import { detectBrand, formatCardNumber, luhn, maskCard, validExpiry } from './card';
+import {
+  detectBrand,
+  formatCardNumber,
+  luhn,
+  maskCard,
+  validExpiry,
+} from './card';
 
 describe('detectBrand', () => {
   it('detects VISA', () => {
@@ -58,6 +64,8 @@ describe('formatCardNumber', () => {
   });
 
   it('strips non-digits and limits to 16 digits', () => {
-    expect(formatCardNumber('4242-4242-4242-4242-999')).toBe('4242 4242 4242 4242');
+    expect(formatCardNumber('4242-4242-4242-4242-999')).toBe(
+      '4242 4242 4242 4242',
+    );
   });
 });

@@ -4,7 +4,12 @@ import { Request } from 'express';
 import { toHttpException } from '@org/shared-api';
 import { GetCustomerUseCase } from '../../application/use-cases/get-customer.use-case';
 
-interface RequestUser { id: string; email: string; role: 'CUSTOMER' | 'ADMIN'; customerId: string | null; }
+interface RequestUser {
+  id: string;
+  email: string;
+  role: 'CUSTOMER' | 'ADMIN';
+  customerId: string | null;
+}
 type AuthenticatedRequest = Request & { user: RequestUser };
 
 @Controller('customers')
@@ -15,7 +20,10 @@ export class CustomerController {
   @Get('me')
   async me(@Req() req: AuthenticatedRequest) {
     if (!req.user.customerId) return { message: 'No customer profile' };
-    const result = await this.getCustomer.execute(req.user.customerId, req.user);
+    const result = await this.getCustomer.execute(
+      req.user.customerId,
+      req.user,
+    );
     if (result.isErr()) return toHttpException(result.error);
     return result.value;
   }

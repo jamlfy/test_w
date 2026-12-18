@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(31,29,26,.38);
+  background: rgba(31, 29, 26, 0.38);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -18,14 +18,20 @@
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: clamp(16px, 3vw, 28px);
-  box-shadow: 0 24px 80px rgba(0,0,0,.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
   margin: auto 0;
-  animation: rise .18s ease-out;
+  animation: rise 0.18s ease-out;
 }
 
 @keyframes rise {
-  from { transform: translateY(10px); opacity: .6; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(10px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .modal-head {
@@ -37,5 +43,8 @@
 }
 
 @media (min-width: 860px) {
-  .overlay { align-items: center; padding: 24px; }
+  .overlay {
+    align-items: center;
+    padding: 24px;
+  }
 }

@@ -1,4 +1,5 @@
-export type TransactionStatus = 'PENDING' | 'APPROVED' | 'DECLINED' | 'ERROR' | 'VOIDED';
+export type TransactionStatus =
+  'PENDING' | 'APPROVED' | 'DECLINED' | 'ERROR' | 'VOIDED';
 
 export interface Transaction {
   id: string;
@@ -41,7 +42,20 @@ export interface TransactionRepository {
   findByIdempotencyKey(key: string): Promise<Transaction | null>;
   findByReference(reference: string): Promise<Transaction | null>;
   createPending(input: CreatePendingInput): Promise<Transaction>;
-  updateResult(id: string, data: Partial<Pick<Transaction, 'status' | 'wompiTransactionId' | 'wompiStatus' | 'paymentBrand' | 'paymentLast4' | 'errorMessage'>>): Promise<Transaction>;
+  updateResult(
+    id: string,
+    data: Partial<
+      Pick<
+        Transaction,
+        | 'status'
+        | 'wompiTransactionId'
+        | 'wompiStatus'
+        | 'paymentBrand'
+        | 'paymentLast4'
+        | 'errorMessage'
+      >
+    >,
+  ): Promise<Transaction>;
 }
 
 export const TRANSACTION_REPOSITORY = Symbol('TRANSACTION_REPOSITORY');

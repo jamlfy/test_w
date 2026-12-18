@@ -21,7 +21,10 @@ describe('useBootstrapAuth', () => {
   });
 
   it('initial state: when token exists does not login', async () => {
-    (useAppSelector as unknown as jest.Mock).mockReturnValue({ token: 't1', user: { id: 'u1' } });
+    (useAppSelector as unknown as jest.Mock).mockReturnValue({
+      token: 't1',
+      user: { id: 'u1' },
+    });
     const { result } = renderHook(() => useBootstrapAuth());
 
     expect(login).not.toHaveBeenCalled(); // initial state / no action
@@ -30,19 +33,43 @@ describe('useBootstrapAuth', () => {
   });
 
   it('action: when no token logs in and dispatches setAuth', async () => {
-    (useAppSelector as unknown as jest.Mock).mockReturnValue({ token: null, user: null });
-    (login as jest.Mock).mockResolvedValue({ accessToken: 'tok', user: { id: 'u1', email: 'demo@store.test', name: 'Demo', customerId: 'c1' } });
+    (useAppSelector as unknown as jest.Mock).mockReturnValue({
+      token: null,
+      user: null,
+    });
+    (login as jest.Mock).mockResolvedValue({
+      accessToken: 'tok',
+      user: {
+        id: 'u1',
+        email: 'demo@store.test',
+        name: 'Demo',
+        customerId: 'c1',
+      },
+    });
 
     const { result } = renderHook(() => useBootstrapAuth());
 
-    await waitFor(() => expect(login).toHaveBeenCalledWith('demo@store.test', 'password123'));
+    await waitFor(() =>
+      expect(login).toHaveBeenCalledWith('demo@store.test', 'password123'),
+    );
     await waitFor(() => expect(dispatch).toHaveBeenCalled());
-    expect(setAuth).toHaveBeenCalledWith({ token: 'tok', user: { id: 'u1', email: 'demo@store.test', name: 'Demo', customerId: 'c1' } });
+    expect(setAuth).toHaveBeenCalledWith({
+      token: 'tok',
+      user: {
+        id: 'u1',
+        email: 'demo@store.test',
+        name: 'Demo',
+        customerId: 'c1',
+      },
+    });
     expect(result.current.token).toBeNull();
   });
 
   it('action: when login fails it is swallowed (catch)', async () => {
-    (useAppSelector as unknown as jest.Mock).mockReturnValue({ token: null, user: null });
+    (useAppSelector as unknown as jest.Mock).mockReturnValue({
+      token: null,
+      user: null,
+    });
     (login as jest.Mock).mockRejectedValue(new Error('network'));
 
     renderHook(() => useBootstrapAuth());

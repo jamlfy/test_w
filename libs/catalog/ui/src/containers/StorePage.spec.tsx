@@ -6,7 +6,18 @@ import { StorePage } from './StorePage';
 import { getPaymentConfig, getProduct } from '@org/shared-ui';
 
 const dispatchMock = jest.fn();
-let authState: { token: string | null; user: { id: string; email: string; name: string; customerId: string | null } | null } = { token: 't', user: { id: 'u1', email: 'demo@store.test', name: 'Demo', customerId: 'c1' } };
+let authState: {
+  token: string | null;
+  user: {
+    id: string;
+    email: string;
+    name: string;
+    customerId: string | null;
+  } | null;
+} = {
+  token: 't',
+  user: { id: 'u1', email: 'demo@store.test', name: 'Demo', customerId: 'c1' },
+};
 
 jest.mock('@org/shared-ui', () => {
   const actual = jest.requireActual('@org/shared-ui');
@@ -29,17 +40,49 @@ jest.mock('@org/checkout-ui', () => ({
 }));
 
 function renderPage() {
-  const store = configureStore({ reducer: { checkout: (s = { step: 'PRODUCT' }) => s, auth: (s = {}) => s } });
+  const store = configureStore({
+    reducer: { checkout: (s = { step: 'PRODUCT' }) => s, auth: (s = {}) => s },
+  });
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<Provider store={store}><QueryClientProvider client={qc}><StorePage /></QueryClientProvider></Provider>);
+  return render(
+    <Provider store={store}>
+      <QueryClientProvider client={qc}>
+        <StorePage />
+      </QueryClientProvider>
+    </Provider>,
+  );
 }
 
 describe('StorePage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    authState = { token: 't', user: { id: 'u1', email: 'demo@store.test', name: 'Demo', customerId: 'c1' } };
-    (getProduct as jest.Mock).mockResolvedValue({ id: 'prod_demo_001', name: 'Prod', description: 'Desc', priceInCents: 1000, currency: 'COP', stock: 2, imageUrl: null });
-    (getPaymentConfig as jest.Mock).mockResolvedValue({ publicKey: 'pk', baseUrl: 'http://x', currency: 'COP', baseFeeInCents: 100, deliveryFeeInCents: 200, acceptanceToken: 'a', personalAuthToken: 'p' });
+    authState = {
+      token: 't',
+      user: {
+        id: 'u1',
+        email: 'demo@store.test',
+        name: 'Demo',
+        customerId: 'c1',
+      },
+    };
+    (getProduct as jest.Mock).mockResolvedValue({
+      id: 'prod_demo_001',
+      name: 'Prod',
+      description: 'Desc',
+      priceInCents: 1000,
+      currency: 'COP',
+      stock: 2,
+      imageUrl: null,
+    });
+    (getPaymentConfig as jest.Mock).mockResolvedValue({
+      publicKey: 'pk',
+      baseUrl: 'http://x',
+      currency: 'COP',
+      baseFeeInCents: 100,
+      deliveryFeeInCents: 200,
+      acceptanceToken: 'a',
+      personalAuthToken: 'p',
+    });
   });
 
   it('initial state: renders product page', async () => {
@@ -50,7 +93,9 @@ describe('StorePage', () => {
 
   it('action: clicking pay dispatches checkout step', async () => {
     renderPage();
-    const btn = await screen.findByRole('button', { name: /Pay with credit card/i });
+    const btn = await screen.findByRole('button', {
+      name: /Pay with credit card/i,
+    });
     expect(btn).toBeEnabled(); // initial state
     expect(dispatchMock).not.toHaveBeenCalled();
     fireEvent.click(btn);
@@ -66,7 +111,9 @@ describe('StorePage', () => {
   it('&&: shows error state when product fails', async () => {
     (getProduct as jest.Mock).mockRejectedValue(new Error('fail'));
     renderPage();
-    expect(await screen.findByText('Could not load product. Check API/DB.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Could not load product. Check API/DB.'),
+    ).toBeInTheDocument();
   });
 
   it('??: uses default fees when config is null/missing', async () => {

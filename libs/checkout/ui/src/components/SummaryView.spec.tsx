@@ -1,16 +1,32 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SummaryView } from './SummaryView';
 
-const delivery = { name: 'Jane', email: 'j@j.com', phone: '123', addressLine: 'Calle 1', city: 'Bogota' };
+const delivery = {
+  name: 'Jane',
+  email: 'j@j.com',
+  phone: '123',
+  addressLine: 'Calle 1',
+  city: 'Bogota',
+};
 
 describe('SummaryView', () => {
   it('base: renders summary and can pay', () => {
     render(
       <SummaryView
-        productName="Prod" productAmountInCents={1000} baseFeeInCents={100} deliveryFeeInCents={200} totalInCents={1300}
-        delivery={delivery} cardMeta={{ brand: 'VISA', last4: '4242' }} reference="ref1" processing={false} error={null} canPay={true}
-        onBack={jest.fn()} onPay={jest.fn()}
-      />
+        productName="Prod"
+        productAmountInCents={1000}
+        baseFeeInCents={100}
+        deliveryFeeInCents={200}
+        totalInCents={1300}
+        delivery={delivery}
+        cardMeta={{ brand: 'VISA', last4: '4242' }}
+        reference="ref1"
+        processing={false}
+        error={null}
+        canPay={true}
+        onBack={jest.fn()}
+        onPay={jest.fn()}
+      />,
     );
     expect(screen.getByText('Confirm your purchase')).toBeInTheDocument();
     expect(screen.getByText(/VISA/)).toBeInTheDocument();
@@ -22,10 +38,20 @@ describe('SummaryView', () => {
     const onPay = jest.fn();
     render(
       <SummaryView
-        productName="Prod" productAmountInCents={1000} baseFeeInCents={100} deliveryFeeInCents={200} totalInCents={1300}
-        delivery={delivery} cardMeta={{ brand: 'VISA', last4: '4242' }} reference="ref1" processing={false} error={null} canPay={true}
-        onBack={jest.fn()} onPay={onPay}
-      />
+        productName="Prod"
+        productAmountInCents={1000}
+        baseFeeInCents={100}
+        deliveryFeeInCents={200}
+        totalInCents={1300}
+        delivery={delivery}
+        cardMeta={{ brand: 'VISA', last4: '4242' }}
+        reference="ref1"
+        processing={false}
+        error={null}
+        canPay={true}
+        onBack={jest.fn()}
+        onPay={onPay}
+      />,
     );
     // initial state
     expect(screen.getByRole('button', { name: /Pay now/i })).toBeEnabled();
@@ -37,21 +63,43 @@ describe('SummaryView', () => {
   it('ternary/||: processing disables pay and shows processing text', () => {
     render(
       <SummaryView
-        productName="Prod" productAmountInCents={1000} baseFeeInCents={100} deliveryFeeInCents={200} totalInCents={1300}
-        delivery={delivery} cardMeta={{ brand: 'VISA', last4: '4242' }} reference="ref1" processing={true} error={null} canPay={true}
-        onBack={jest.fn()} onPay={jest.fn()}
-      />
+        productName="Prod"
+        productAmountInCents={1000}
+        baseFeeInCents={100}
+        deliveryFeeInCents={200}
+        totalInCents={1300}
+        delivery={delivery}
+        cardMeta={{ brand: 'VISA', last4: '4242' }}
+        reference="ref1"
+        processing={true}
+        error={null}
+        canPay={true}
+        onBack={jest.fn()}
+        onPay={jest.fn()}
+      />,
     );
-    expect(screen.getByRole('button', { name: /Processing payment/i })).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: /Processing payment/i }),
+    ).toBeDisabled();
   });
 
   it('&&/|| branches: no cardMeta, no reference, shows error, canPay false disables', () => {
     render(
       <SummaryView
-        productName="Prod" productAmountInCents={1000} baseFeeInCents={100} deliveryFeeInCents={200} totalInCents={1300}
-        delivery={delivery} cardMeta={null} reference={null} processing={false} error="oops" canPay={false}
-        onBack={jest.fn()} onPay={jest.fn()}
-      />
+        productName="Prod"
+        productAmountInCents={1000}
+        baseFeeInCents={100}
+        deliveryFeeInCents={200}
+        totalInCents={1300}
+        delivery={delivery}
+        cardMeta={null}
+        reference={null}
+        processing={false}
+        error="oops"
+        canPay={false}
+        onBack={jest.fn()}
+        onPay={jest.fn()}
+      />,
     );
     expect(screen.queryByText(/VISA/)).not.toBeInTheDocument(); // && cardMeta false
     expect(screen.queryByText(/Ref:/)).not.toBeInTheDocument(); // && reference false
@@ -63,10 +111,20 @@ describe('SummaryView', () => {
     const onBack = jest.fn();
     render(
       <SummaryView
-        productName="Prod" productAmountInCents={1000} baseFeeInCents={100} deliveryFeeInCents={200} totalInCents={1300}
-        delivery={delivery} cardMeta={{ brand: 'VISA', last4: '4242' }} reference="ref1" processing={false} error={null} canPay={true}
-        onBack={onBack} onPay={jest.fn()}
-      />
+        productName="Prod"
+        productAmountInCents={1000}
+        baseFeeInCents={100}
+        deliveryFeeInCents={200}
+        totalInCents={1300}
+        delivery={delivery}
+        cardMeta={{ brand: 'VISA', last4: '4242' }}
+        reference="ref1"
+        processing={false}
+        error={null}
+        canPay={true}
+        onBack={onBack}
+        onPay={jest.fn()}
+      />,
     );
     // initial state
     expect(screen.getByRole('button', { name: 'Back' })).toBeEnabled();

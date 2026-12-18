@@ -1,11 +1,17 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { err, ok, Result } from 'neverthrow';
 import { DomainError, notFound } from '@org/shared-api';
-import { PRODUCT_REPOSITORY, Product, ProductRepository } from '../domain/product';
+import {
+  PRODUCT_REPOSITORY,
+  Product,
+  ProductRepository,
+} from '../domain/product';
 
 @Injectable()
 export class GetProductUseCase {
-  constructor(@Inject(PRODUCT_REPOSITORY) private readonly repo: ProductRepository) {}
+  constructor(
+    @Inject(PRODUCT_REPOSITORY) private readonly repo: ProductRepository,
+  ) {}
 
   async execute(id: string): Promise<Result<Product, DomainError>> {
     const product = await this.repo.findById(id);
