@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>16/16</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">94.44% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>17/18</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>16/16</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
@@ -130,12 +130,12 @@
 <a name='L65'></a><a href='#L65'>65</a>
 <a name='L66'></a><a href='#L66'>66</a>
 <a name='L67'></a><a href='#L67'>67</a>
-<a name='L68'></a><a href='#L68'>68</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -144,14 +144,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -162,6 +163,7 @@
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -199,48 +201,49 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useQuery } from '@tanstack/react-query';
 import { ProductCardView } from '../components/ProductCardView';
-import { useProductQuery } from '../hooks/useProduct';
 import { CheckoutFlowContainer, setStep } from '@org/checkout-ui';
 import { AppHeader, ErrorCard, LoadingCard } from '@org/shared-ui';
 import {
   createTransaction,
   getPaymentConfig,
-  getProduct,
   getTransaction,
+  listProducts,
   payTransaction,
   useAppDispatch,
   useBootstrapAuth,
 } from '@org/shared-ui';
 &nbsp;
-const PRODUCT_ID = 'prod_demo_001';
-&nbsp;
 export function StorePage() {
   const dispatch = useAppDispatch();
   const auth = useBootstrapAuth();
 &nbsp;
-  const productQ = useProductQuery(PRODUCT_ID, getProduct);
+  const productsQ = useQuery({
+    queryKey: ['products'],
+    queryFn: listProducts,
+  });
   const configQ = useQuery({
     queryKey: ['paymentConfig'],
     queryFn: getPaymentConfig,
     enabled: !!auth.token,
   });
 &nbsp;
-  const product = productQ.data;
+  const product = productsQ.data?.[0];
   const config = configQ.data;
 &nbsp;
   return (
-    &lt;div className="page"&gt;
+    &lt;main className="page"&gt;
       &lt;AppHeader email={auth.user?.email ?? null} /&gt;
 &nbsp;
-      {productQ.isLoading &amp;&amp; &lt;LoadingCard /&gt;}
-      {productQ.isError &amp;&amp; &lt;ErrorCard /&gt;}
+      {productsQ.isLoading &amp;&amp; &lt;LoadingCard /&gt;}
+      {productsQ.isError &amp;&amp; &lt;ErrorCard /&gt;}
+      {!productsQ.isLoading &amp;&amp; !productsQ.isError &amp;&amp; !product &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >&lt;ErrorCard /&gt;}</span>
 &nbsp;
       {product &amp;&amp; (
         &lt;ProductCardView
           product={product}
           baseFeeInCents={config?.baseFeeInCents ?? 500000}
           deliveryFeeInCents={config?.deliveryFeeInCents ?? 900000}
-          canPay={!!auth.token}
+          canPay={true}
           onPay={() =&gt; dispatch(setStep('PAYMENT'))}
         /&gt;
       )}
@@ -261,7 +264,7 @@ export function StorePage() {
           }}
         /&gt;
       )}
-    &lt;/div&gt;
+    &lt;/main&gt;
   );
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -271,7 +274,7 @@ export function StorePage() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T13:08:42.258Z
+                at 2026-12-18T13:41:19.007Z
             </div>
         <script src="../../../../prettify.js"></script>
         <script>
