@@ -40,8 +40,12 @@ jobs:
 
       - name: Build API lambda bundle
         run: |
-          pnpm dlx esbuild apps/api/src/lambda.ts --bundle --platform=node --target=node20 --format=cjs --outfile=apps/api/dist-lambda/main.js --external:@prisma/client --external:.prisma/* --external:@nestjs/microservices --external:@nestjs/microservices/microservices-module --external:@nestjs/websockets --external:@nestjs/websockets/socket-module --external:class-transformer/storage --external:@fastify/static --tsconfig=apps/api/tsconfig.app.json
-          node -e "const p=require('path');const f=require('fs');const base='node_modules/.pnpm';const dir=f.readdirSync(base).find(x=>x.startsWith('@prisma+client@'));const src=p.join(base,dir,'node_modules');for(const k of ['.prisma/client','@prisma/client']){const d=p.join('apps/api/dist-lambda/node_modules',k);f.mkdirSync(p.dirname(d),{recursive:true});f.cpSync(p.join(src,k),d,{recursive:true});}console.log('copied prisma client');" 
+          cp apps/api/src/main.ts /tmp/main.ts.bak
+          cp apps/api/src/lambda.ts apps/api/src/main.ts
+          pnpm nx run api:build --skip-nx-cache
+          cp /tmp/main.ts.bak apps/api/src/main.ts
+          mkdir -p apps/api/dist-lambda
+          cp apps/api/dist/main.js apps/api/dist-lambda/main.js
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
