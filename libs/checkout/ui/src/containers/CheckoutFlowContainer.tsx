@@ -130,7 +130,11 @@ export function CheckoutFlowContainer({
 
   const createTx = useMutation({
     mutationFn: async () => {
-      const key = checkout.idempotencyKey || crypto.randomUUID();
+      const key =
+        checkout.idempotencyKey ||
+        (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `id_${Date.now()}_${Math.random().toString(16).slice(2)}`);
       dispatch(setIdempotencyKey(key));
       return api.createTransaction({
         productId: product.id,
