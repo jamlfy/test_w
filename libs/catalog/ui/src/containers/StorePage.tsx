@@ -23,7 +23,6 @@ export function StorePage() {
   const configQ = useQuery({
     queryKey: ['paymentConfig'],
     queryFn: getPaymentConfig,
-    enabled: !!auth.token,
   });
 
   const product = productsQ.data?.[0];
